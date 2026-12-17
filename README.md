@@ -1,15 +1,22 @@
 # VBBSC landing page
 
-Static one-page site for the Post-Peak Performance Review. No build step.
+One-page site for the Post-Peak Performance Review, served by a Cloudflare Worker
+with static assets. No build step.
 
-- `index.html`: the page
-- `media/`: photos (Unsplash licence) and the podcast highlight clip
-- `_headers`: Cloudflare Pages caching and security headers
+- `public/`: everything the website serves (pages, `media/`, `_headers`)
+  - `index.html`, `privacy-policy.html` (/privacy-policy), `thank-you.html` (/thank-you)
+- `src/worker.js`: serves `public/` and handles `POST /api/register`
+- `src/register.js`: validates the booking form and saves the contact in Brevo
+- `wrangler.jsonc`: Worker config (`BREVO_LIST_ID` = 2)
 
-## Deploy on Cloudflare Pages
+## Brevo
 
-Dashboard (Git integration): Workers & Pages → Create → Pages → Connect to Git →
-`ainalytiqs/vbbsc`. Framework preset: None. Build command: empty.
-Build output directory: `/`. Then Custom domains → add `vbbsc.eu` (and `www.vbbsc.eu`).
+Secret: `BREVO_API_KEY` (Worker → Settings → Variables and Secrets, type Secret).
 
-CLI: `npx wrangler pages deploy . --project-name vbbsc`
+Field → Brevo attribute: first name → NOMBRE, last name → APELLIDOS, work email → email,
+job title → JOB_TITLE, industry → INDUSTRY, phone → WHATSAPP (+country code),
+insights tick box → MARKETING_OPT_IN (Boolean). Contacts are added to list 2.
+
+## Deploy
+
+Pushing to the connected branch redeploys. Manual: `npx wrangler deploy`.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Peak Performance Review | VBBSC</title>
-<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, a problem card grid, three-stage day, outcome stats, comparison table, expandable agenda, offer box and FAQ, with warehouse and workshop photography, an iceberg graphic, a video placeholder and a playable podcast highlight. A consultancy service website or workshop sales page mock-up.">
+<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, a problem card grid, three-stage day, outcome stats, comparison table, expandable agenda, offer box and FAQ, with warehouse and workshop photography, an iceberg graphic, a video preview, a playable podcast highlight and a booking form popup. A consultancy service website or workshop sales page mock-up.">
 <meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,6 +196,8 @@ details .body li+li{margin-top:4px}
 /* facilitators */
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(40px,5vw,56px)}
 .person{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.person .mono{aspect-ratio:16/7;display:grid;place-items:center;background:radial-gradient(300px 160px at 100% 100%,rgba(188,168,232,.35),transparent 60%),var(--pdd)}
+.person .mono b{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--l)}
 .person .photo{aspect-ratio:4/3.4;background:repeating-linear-gradient(135deg,#e6dff1 0 14px,#ede8f5 14px 28px)}
 .person .photo .ph{top:auto;bottom:12px}
 .person .in{padding:22px 24px 26px}
@@ -279,6 +281,44 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;margin-top:48px;padding-top:22px;border-top:1px solid #2f2b37;font-size:13px}
 @media(max-width:760px){footer .g{grid-template-columns:1fr}}
 
+
+/* booking dialog */
+dialog{border:0;padding:0;border-radius:18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px rgba(29,18,53,.6)}
+dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
+.dlg-h{background:radial-gradient(400px 200px at 100% 100%,rgba(188,168,232,.4),transparent 60%),var(--pdd);color:#fff;padding:26px 28px 22px;position:relative}
+.dlg-h h2{font-size:clamp(22px,3vw,28px);padding-right:40px}
+.dlg-h p{margin:8px 0 0;color:#d6cdea;font-size:15px}
+.dlg-x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.dlg-x:hover{background:rgba(255,255,255,.2)}
+.dlg-b{padding:22px 28px 26px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fgrid .full{grid-column:1/-1}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld label small{font-weight:500;color:var(--mut)}
+.fld input,.fld select{width:100%;min-height:46px;font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #d3cbe2;border-radius:10px;padding:0 12px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(188,168,232,.5)}
+.fld [aria-invalid=true]{border-color:#b3261e}
+.fld .err{display:block;color:#b3261e;font-size:13px;font-weight:600;margin-top:4px;min-height:0}
+.phone{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:16px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--p)}
+.legal{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.5}
+.legal a{color:var(--p);font-weight:700}
+.dlg-b .btn{width:100%;margin-top:18px}
+.dlg-b .btn[disabled]{opacity:.6;cursor:wait}
+.form-msg{margin-top:12px;font-size:14px;font-weight:600;color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:36px 28px 34px}
+.done i{width:64px;height:64px;border-radius:50%;background:var(--lv2);color:var(--p);display:grid;place-items:center;margin:0 auto 16px;font-style:normal;font-size:28px;font-weight:800}
+.done h2{font-size:26px}
+.done p{color:var(--mut);margin:10px auto 22px;max-width:40ch}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.linkbtn:hover{color:#fff}
+#cookie-dlg .dlg-b p{color:var(--mut);font-size:15px}
+.ck{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+.ck b{display:block}.ck span{font-size:13.5px;color:var(--mut)}
+.ck em{font-style:normal;font-size:13px;font-weight:700;color:var(--p);white-space:nowrap}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}.dlg-h,.dlg-b{padding-inline:20px}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
@@ -286,7 +326,6 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
 </head>
 <body>
 
-<div class="bar">Mock-up for review. Dashed boxes mark content still to be supplied.</div>
 
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="VBBSC home"><svg width="36" height="36" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#fff"/><path d="M26 11.5a9.5 9.5 0 1 0 0 15" fill="none" stroke="#43277c" stroke-width="4.4"/><path d="M16.5 12v14h4a3.5 3.5 0 0 0 0-7h-4h3.4a3.5 3.5 0 0 0 0-7Z" fill="none" stroke="#43277c" stroke-width="2.8"/></svg><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
@@ -309,7 +348,6 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
       <div class="photo" style="--img:url(media/hero-warehouse.jpg)" role="img" aria-label="Busy distribution centre during peak, with crates on conveyors and racking"></div>
       <button class="vplay" type="button" id="vplay" aria-describedby="vmsg"><i aria-hidden="true"></i><span><b>Watch: inside a review day</b><small>2 min overview</small></span></button>
       <div class="vmsg" id="vmsg" role="status" hidden><b>Video coming soon</b><span>A short film of a real review day will go here.</span><button type="button" id="vclose">Close</button></div>
-      <span class="vtag">Video placeholder · preview</span>
       <div class="daycard">
         <div class="t"><b>Your review day</b><small>08:30 to 17:30</small></div>
         <div><b>Understand</b><small>What happened during peak?</small></div>
@@ -447,7 +485,6 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <h2>What happens on the day.</h2>
     <p>A structured, facilitated programme. Jan's team handles the preparation, facilitation, analysis and written recommendations. Your people bring the experience.</p>
     <a class="btn" href="#contact">Book an exploratory conversation <span>→</span></a>
-    <p style="font-size:14px;margin-top:18px"><span class="ph" style="color:var(--p)">Indicative timings: confirm final agenda</span></p>
   </div>
   <div class="agenda rv">
     <details open><summary><span class="tm">08:30</span><h3>Opening with your executive sponsor</h3><span class="tag">30 min</span></summary><div class="body"><ul><li>Why this review matters to the business</li><li>Ground rules: independent, open and blame-free</li></ul></div></details>
@@ -465,9 +502,9 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <h2>Operational experience. An independent perspective.</h2>
   </div>
   <div class="team">
-    <article class="person rv"><div class="photo"><span class="ph">Professional photo of Jan</span></div><div class="in"><h3>Jan van Breen</h3><div class="role">Founder, VBBSC · Lead facilitator</div><p><span class="ph" style="color:var(--p)">Short bio, logistics experience and credentials</span></p></div></article>
-    <article class="person rv"><div class="photo"><span class="ph">Photo</span></div><div class="in"><h3><span class="ph" style="color:var(--p)">Name</span></h3><div class="role">Systems Thinking specialist</div><p><span class="ph" style="color:var(--p)">Short bio</span></p></div></article>
-    <article class="person rv"><div class="photo"><span class="ph">Photo</span></div><div class="in"><h3><span class="ph" style="color:var(--p)">Name</span></h3><div class="role">Logistics operations specialist</div><p><span class="ph" style="color:var(--p)">Short bio</span></p></div></article>
+    <article class="person rv"><div class="mono" aria-hidden="true"><b>JvB</b></div><div class="in"><h3>Jan van Breen</h3><div class="role">Founder, VBBSC · Lead facilitator</div><p>Jan leads every Post-Peak Performance Review, from preparation with your team to the executive report-out.</p></div></article>
+    <article class="person rv"><div class="mono" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#bca8e8" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div><div class="in"><h3>Systems Thinking specialist</h3><div class="role">Independent specialist</div><p>Helps your team see how decisions, teams and systems connect, so root causes surface rather than symptoms.</p></div></article>
+    <article class="person rv"><div class="mono" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#bca8e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><div class="in"><h3>Logistics operations specialist</h3><div class="role">Independent specialist</div><p>Brings hands-on operational experience to test which improvements are practical on the floor.</p></div></article>
   </div>
   <div class="approach rv"><b>Our approach</b><p>Independent, structured and blame-free. We guide the conversation; your people supply the answers.</p></div>
 </div></section>
@@ -484,7 +521,6 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
       <h3>Post-Peak Performance Review</h3>
       <p>For logistics and supply chain leaders who want to understand what really happened during peak, and act on it.</p>
       <div class="price">One day<small>08:30–17:30 · on your site or nearby</small></div>
-      <span class="ph" style="color:var(--l)">Price or "price on request" to be confirmed</span>
       <a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a>
       <div class="fine"><span>✓ Standalone engagement</span><span>✓ No follow-on commitment</span></div>
     </div>
@@ -548,8 +584,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <span class="eyebrow">Next step</span>
     <h2>Make your next peak <em>better than your last.</em></h2>
     <p>You've already invested the time and effort to get through peak. Speak with Jan van Breen about making sure the lessons don't get lost.</p>
-    <div class="cta-row"><a class="btn lt" href="#contact" data-booking="placeholder">Book an exploratory conversation <span>→</span></a></div>
-    <div><span class="ph">Booking URL to be supplied</span></div>
+    <div class="cta-row"><a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a></div>
     <a class="mail" href="mailto:jan.van.breen@vbbsc.eu">jan.van.breen@vbbsc.eu</a>
   </div>
 </div></section>
@@ -563,10 +598,52 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
       <a href="mailto:jan.van.breen@vbbsc.eu" style="color:#fff;font-weight:700">jan.van.breen@vbbsc.eu</a>
     </div>
     <div><h4>The review</h4><ul><li><a href="#problem">The problem</a></li><li><a href="#how">How it works</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#agenda">The day</a></li><li><a href="#offer">The offer</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top">Privacy policy</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><button type="button" class="linkbtn" id="cookie-open">Cookie settings</button></li></ul></div>
   </div>
   <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>Photography: Unsplash.</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
 </div></footer>
+
+<dialog id="book-dlg" aria-labelledby="book-title">
+  <div class="dlg-h">
+    <h2 id="book-title">Book an exploratory conversation</h2>
+    <p>Tell us a little about you and Jan van Breen will be in touch to arrange a time.</p>
+    <button class="dlg-x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <form class="dlg-b" id="book-form" novalidate>
+    <div class="fgrid">
+      <div class="fld"><label for="f-first">First name</label><input id="f-first" name="firstName" autocomplete="given-name" required><span class="err" id="e-firstName"></span></div>
+      <div class="fld"><label for="f-last">Last name</label><input id="f-last" name="lastName" autocomplete="family-name" required><span class="err" id="e-lastName"></span></div>
+      <div class="fld full"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email"></span></div>
+      <div class="fld"><label for="f-job">Job title</label><input id="f-job" name="jobTitle" autocomplete="organization-title" required><span class="err" id="e-jobTitle"></span></div>
+      <div class="fld"><label for="f-ind">Industry</label><select id="f-ind" name="industry" required><option value="" selected disabled>Choose your industry</option><option>Freight forwarding</option><option>Contract logistics</option><option>Parcel networks</option><option>Out-of-home delivery</option><option>E-commerce fulfilment</option><option>Other</option></select><span class="err" id="e-industry"></span></div>
+      <div class="fld full"><label for="f-phone">Phone or WhatsApp <small>(optional)</small></label>
+        <div class="phone"><select id="f-cc" name="cc" aria-label="Country code"><option value="+31" data-r="NL">NL +31</option><option value="+32" data-r="BE">BE +32</option><option value="+49" data-r="DE">DE +49</option><option value="+44" data-r="UK">UK +44</option><option value="+33" data-r="FR">FR +33</option><option value="+34" data-r="ES">ES +34</option><option value="+39" data-r="IT">IT +39</option><option value="+351" data-r="PT">PT +351</option><option value="+353" data-r="IE">IE +353</option><option value="+352" data-r="LU">LU +352</option><option value="+41" data-r="CH">CH +41</option><option value="+43" data-r="AT">AT +43</option><option value="+45" data-r="DK">DK +45</option><option value="+46" data-r="SE">SE +46</option><option value="+47" data-r="NO">NO +47</option><option value="+358" data-r="FI">FI +358</option><option value="+48" data-r="PL">PL +48</option><option value="+420" data-r="CZ">CZ +420</option><option value="+36" data-r="HU">HU +36</option><option value="+40" data-r="RO">RO +40</option><option value="+30" data-r="GR">GR +30</option><option value="+90" data-r="TR">TR +90</option><option value="+971" data-r="AE">AE +971</option><option value="+1" data-r="US/CA">US/CA +1</option><option value="+52" data-r="MX">MX +52</option><option value="+55" data-r="BR">BR +55</option><option value="+27" data-r="ZA">ZA +27</option><option value="+91" data-r="IN">IN +91</option><option value="+65" data-r="SG">SG +65</option><option value="+86" data-r="CN">CN +86</option><option value="+852" data-r="HK">HK +852</option><option value="+81" data-r="JP">JP +81</option><option value="+61" data-r="AU">AU +61</option></select><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="6 1234 5678"></div>
+        <span class="err" id="e-phone"></span></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" id="f-mkt" name="marketing"><span>Send me occasional insights on peak performance.</span></label>
+    <p class="legal">We use cookies to improve discoverability. You can change your mind any time with "Cookie settings" at the bottom of the page. See the <a href="/privacy-policy" target="_blank">privacy policy</a>.</p>
+    <button class="btn" type="submit" id="f-submit">Request a conversation <span>→</span></button>
+    <p class="form-msg" id="form-msg" role="alert" hidden></p>
+  </form>
+  <div class="done" id="book-done" hidden>
+    <i aria-hidden="true">✓</i>
+    <h2>Thank you</h2>
+    <p>We've received your details. Jan van Breen will be in touch shortly to arrange your conversation.</p>
+    <button class="btn" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<dialog id="cookie-dlg" aria-labelledby="cookie-title">
+  <div class="dlg-h"><h2 id="cookie-title">Cookie settings</h2><button class="dlg-x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-b">
+    <p>This site only uses what it needs to work. We don't use advertising or tracking cookies. If we add any, you'll be asked first and can change your choice here.</p>
+    <div class="ck"><div><b>Strictly necessary</b><span>Page delivery and security by our hosting provider.</span></div><em>Always on</em></div>
+    <div class="ck"><div><b>Analytics and marketing</b><span>Not used on this site.</span></div><em>Off</em></div>
+    <p style="margin-top:14px">More in our <a href="/privacy-policy" style="color:var(--p);font-weight:700">privacy policy</a>.</p>
+    <button class="btn" type="button" data-close>Done</button>
+  </div>
+</dialog>
 
 <script>
 {
@@ -582,7 +659,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     const m=el.getAttribute('style').match(/url\(([^)]+)\)/); if(!m) return;
     const i=new Image(); i.onload=()=>{const p=el.querySelector('.ph'); if(p) p.remove()}; i.src=m[1];
   });
-  // Video placeholder
+  // Video (coming soon)
   const vm=document.getElementById('vmsg');
   document.getElementById('vplay').addEventListener('click',()=>{vm.hidden=false;document.getElementById('vclose').focus()});
   document.getElementById('vclose').addEventListener('click',()=>{vm.hidden=true;document.getElementById('vplay').focus()});
@@ -617,6 +694,43 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
   s2.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e.s}</button>`).join('');
   s2.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sel(+b.dataset.i)});
   draw();
+
+  // Booking dialog
+  const dlg=document.getElementById('book-dlg'),form=document.getElementById('book-form'),done=document.getElementById('book-done'),msg=document.getElementById('form-msg'),sub=document.getElementById('f-submit');
+  const openDlg=d=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
+  const closeDlg=d=>{if(d.close)d.close();else d.removeAttribute('open')};
+  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!done.hidden){form.reset();form.hidden=false;done.hidden=true}openDlg(dlg);setTimeout(()=>document.getElementById('f-first').focus(),50)}));
+  document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)})});
+  document.getElementById('cookie-open').addEventListener('click',()=>openDlg(document.getElementById('cookie-dlg')));
+  // Default phone country code from the browser's region
+  const reg=(navigator.language.split('-')[1]||'').toUpperCase(),cc=document.getElementById('f-cc');
+  const m=[...cc.options].find(o=>o.dataset.r===(reg==='GB'?'UK':reg));if(m)cc.value=m.value;
+  const setErr=(k,t)=>{const e=document.getElementById('e-'+k),f=form.elements[k];if(e)e.textContent=t||'';if(f)f.setAttribute('aria-invalid',t?'true':'false')};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();msg.hidden=true;
+    const v=k=>form.elements[k].value.trim();
+    let num=v('phone').replace(/[^\d]/g,'');if(num.startsWith('0'))num=num.slice(1);
+    const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),jobTitle:v('jobTitle'),industry:form.elements.industry.value,phone:num?cc.value+num:'',marketing:form.elements.marketing.checked,website:v('website')};
+    const errs={};
+    if(!data.firstName)errs.firstName='Enter your first name.';
+    if(!data.lastName)errs.lastName='Enter your last name.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))errs.email='Enter a valid work email.';
+    if(!data.jobTitle)errs.jobTitle='Enter your job title.';
+    if(!data.industry)errs.industry='Choose your industry.';
+    if(num&&!/^\+[1-9]\d{6,14}$/.test(data.phone))errs.phone='Enter a valid phone number.';
+    ['firstName','lastName','email','jobTitle','industry','phone'].forEach(k=>setErr(k,errs[k]));
+    const first=Object.keys(errs)[0];if(first){form.elements[first].focus();return}
+    sub.disabled=true;sub.firstChild.textContent='Sending… ';
+    try{
+      const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}location.href='/thank-you';return}
+      else if(j.errors){Object.entries(j.errors).forEach(([k,t])=>setErr(k,t))}
+      else{msg.textContent=j.error||'Something went wrong. Please try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
+    }catch{msg.textContent='Could not send. Check your connection and try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
+    sub.disabled=false;sub.firstChild.textContent='Request a conversation ';
+  });
+
 }
 </script>
 </body>
