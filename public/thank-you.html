@@ -28,7 +28,9 @@ main{flex:1;padding:0 max(5vw,20px) clamp(56px,7vw,88px)}
 .card h2{font-size:19px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em}
 .card p{color:var(--mut);font-size:15.5px;margin:0}
 #calendar{max-width:1000px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-#calendar h2{margin:0 0 14px;font-size:24px}
+#calendar h2{margin:0 0 6px;font-size:24px}
+.cal-note{color:var(--mut);font-size:15px;margin:0 0 16px}
+.cal-note a{color:var(--p);font-weight:700}
 #calendar iframe{width:100%;height:720px;border:0;border-radius:10px}
 .links{max-width:1000px;margin:28px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;background:var(--p);color:#fff;font-weight:700;text-decoration:none}
@@ -52,16 +54,15 @@ footer a{color:#fff}
 <main>
   <div class="cards">
     <div class="card"><b>Step 1</b><h2>We review your request</h2><p>Jan looks at your role and sector to prepare for the conversation.</p></div>
-    <div class="card"><b>Step 2</b><h2>We agree a time</h2><p>You'll receive an invitation for a short call at a time that suits you.</p></div>
+    <div class="card"><b>Step 2</b><h2>We agree a time</h2><p>Pick a time below, or Jan will email you to arrange one.</p></div>
     <div class="card"><b>Step 3</b><h2>Exploratory conversation</h2><p>We discuss your last peak and whether a review day is the right fit.</p></div>
   </div>
 
-  <!-- Microsoft Bookings: remove these comment markers and paste the booking page URL into src to show the calendar.
   <section id="calendar">
     <h2>Pick a time now</h2>
-    <iframe src="" title="Book a time with Jan van Breen" loading="lazy"></iframe>
+    <p class="cal-note">Choose a slot that suits you, or wait for Jan's email. <a href="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/" target="_blank" rel="noopener">Open the booking page in a new tab</a> if the calendar doesn't load.</p>
+    <iframe src="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/" title="Book a time with Jan van Breen" loading="lazy" allow="clipboard-write"></iframe>
   </section>
-  -->
 
   <div class="links">
     <a class="btn" href="/#podcast">Listen to the podcast highlight</a>

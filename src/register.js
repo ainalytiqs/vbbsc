@@ -49,7 +49,7 @@ export async function handleRegister(request, env) {
   if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
 
   const listId = Number(env.BREVO_LIST_ID || 2);
-  const attributes = { NOMBRE: first, APELLIDOS: last, JOB_TITLE: job, INDUSTRY: industry, MARKETING_OPT_IN: optIn };
+  const attributes = { NOMBRE: first, APELLIDOS: last, JOB_TITLE: job, INDUSTRY: industry, OPT_IN: optIn };
   if (phone) attributes.WHATSAPP = phone;
 
   const send = (attrs) =>
@@ -66,7 +66,7 @@ export async function handleRegister(request, env) {
   if (res.status === 400) {
     const err = await res.json().catch(() => ({}));
     console.log('Brevo 400, retrying with required fields only:', JSON.stringify(err));
-    const { WHATSAPP, MARKETING_OPT_IN, ...required } = attributes;
+    const { WHATSAPP, OPT_IN, ...required } = attributes;
     res = await send(required);
   }
 

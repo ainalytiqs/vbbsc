@@ -15,7 +15,7 @@ Secret: `BREVO_API_KEY` (Worker → Settings → Variables and Secrets, type Sec
 
 Field → Brevo attribute: first name → NOMBRE, last name → APELLIDOS, work email → email,
 job title → JOB_TITLE, industry → INDUSTRY, phone → WHATSAPP (+country code),
-insights tick box → MARKETING_OPT_IN (Boolean). Contacts are added to list 2.
+insights tick box → OPT_IN (existing attribute). Contacts are added to list 2.
 
 ## Deploy
 
