@@ -6,6 +6,14 @@
 <title>Post-Peak Performance Review | VBBSC</title>
 <meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, a problem card grid, three-stage day, outcome stats, comparison table, expandable agenda, offer box and FAQ, with warehouse and workshop photography, an iceberg graphic, a video preview, a playable podcast highlight and a booking form popup. A consultancy service website or workshop sales page mock-up.">
 <meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zui4l38zxm");
+</script>
+<script src="/consent.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -314,10 +322,6 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 .done p{color:var(--mut);margin:10px auto 22px;max-width:40ch}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .linkbtn:hover{color:#fff}
-#cookie-dlg .dlg-b p{color:var(--mut);font-size:15px}
-.ck{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
-.ck b{display:block}.ck span{font-size:13.5px;color:var(--mut)}
-.ck em{font-style:normal;font-size:13px;font-weight:700;color:var(--p);white-space:nowrap}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}.dlg-h,.dlg-b{padding-inline:20px}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -598,7 +602,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
       <a href="mailto:jan.van.breen@vbbsc.eu" style="color:#fff;font-weight:700">jan.van.breen@vbbsc.eu</a>
     </div>
     <div><h4>The review</h4><ul><li><a href="#problem">The problem</a></li><li><a href="#how">How it works</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#agenda">The day</a></li><li><a href="#offer">The offer</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><button type="button" class="linkbtn" id="cookie-open">Cookie settings</button></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></li></ul></div>
   </div>
   <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>Photography: Unsplash.</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
 </div></footer>
@@ -634,16 +638,6 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<dialog id="cookie-dlg" aria-labelledby="cookie-title">
-  <div class="dlg-h"><h2 id="cookie-title">Cookie settings</h2><button class="dlg-x" type="button" data-close aria-label="Close">×</button></div>
-  <div class="dlg-b">
-    <p>This site only uses what it needs to work. We don't use advertising or tracking cookies. If we add any, you'll be asked first and can change your choice here.</p>
-    <div class="ck"><div><b>Strictly necessary</b><span>Page delivery and security by our hosting provider.</span></div><em>Always on</em></div>
-    <div class="ck"><div><b>Analytics and marketing</b><span>Not used on this site.</span></div><em>Off</em></div>
-    <p style="margin-top:14px">More in our <a href="/privacy-policy" style="color:var(--p);font-weight:700">privacy policy</a>.</p>
-    <button class="btn" type="button" data-close>Done</button>
-  </div>
-</dialog>
 
 <script>
 {
@@ -701,7 +695,6 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   const closeDlg=d=>{if(d.close)d.close();else d.removeAttribute('open')};
   document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!done.hidden){form.reset();form.hidden=false;done.hidden=true}openDlg(dlg);setTimeout(()=>document.getElementById('f-first').focus(),50)}));
   document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)})});
-  document.getElementById('cookie-open').addEventListener('click',()=>openDlg(document.getElementById('cookie-dlg')));
   // Default phone country code from the browser's region
   const reg=(navigator.language.split('-')[1]||'').toUpperCase(),cc=document.getElementById('f-cc');
   const m=[...cc.options].find(o=>o.dataset.r===(reg==='GB'?'UK':reg));if(m)cc.value=m.value;

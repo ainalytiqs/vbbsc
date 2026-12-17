@@ -3,7 +3,8 @@
 One-page site for the Post-Peak Performance Review, served by a Cloudflare Worker
 with static assets. No build step.
 
-- `public/`: everything the website serves (pages, `media/`, `_headers`)
+- `public/`: everything the website serves (pages, `media/`, `_headers`, `consent.js`)
+  - `consent.js`: cookie banner and settings; passes the choice to Microsoft Clarity (consentv2)
   - `index.html`, `privacy-policy.html` (/privacy-policy), `thank-you.html` (/thank-you)
 - `src/worker.js`: serves `public/` and handles `POST /api/register`
 - `src/register.js`: validates the booking form and saves the contact in Brevo
