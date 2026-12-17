@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Peak Performance Review | VBBSC</title>
-<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, a problem card grid, three-stage day, outcome stats, comparison table, expandable agenda, offer box and FAQ. A consultancy service website or workshop sales page mock-up.">
+<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, a problem card grid, three-stage day, outcome stats, comparison table, expandable agenda, offer box and FAQ, with warehouse and workshop photography, an iceberg graphic, a video placeholder and a playable podcast highlight. A consultancy service website or workshop sales page mock-up.">
 <meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +80,25 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .daycard small{font-size:13px;color:#e0d8f0}
 .daycard .t small{color:var(--pd);font-weight:700}
 @media(max-width:760px){.daycard{grid-template-columns:1fr 1fr}.showcase .photo{aspect-ratio:4/5}}
+.vplay{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:14px;background:rgba(23,21,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 22px 8px 8px;font:inherit;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
+.vplay:hover{background:rgba(67,39,124,.8);transform:translate(-50%,-50%) scale(1.03)}
+.vplay i{width:56px;height:56px;border-radius:50%;background:var(--l);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(188,168,232,.25)}
+.vplay i::after{content:"";border-left:16px solid var(--c);border-block:10px solid transparent;margin-left:5px}
+.vplay b{display:block;font-size:16px}.vplay small{font-size:13px;color:#e0d8f0}
+.vtag{position:absolute;right:14px;top:14px;z-index:3;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--p);border:1.5px dashed var(--p);border-radius:6px;padding:2px 9px}
+.vmsg{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(29,18,53,.88);color:#fff;padding:20px}
+.vmsg[hidden]{display:none}
+.vmsg b{font-size:22px}.vmsg span{color:#d6cdea}
+.vmsg button{margin-top:8px;font:700 14px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--l);background:transparent;color:#fff;cursor:pointer}
+
+/* iceberg graphic */
+.berg{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 10px}
+.berg svg{width:100%;height:auto;display:block}
+.berg p{font-size:13.5px;color:var(--mut);margin:8px 2px 4px}
+
+/* step photos */
+.step .sp{margin:calc(-1*clamp(24px,2.6vw,34px)) calc(-1*clamp(24px,2.6vw,34px)) 24px;aspect-ratio:16/9;background:var(--img) center/cover;border-radius:var(--r) var(--r) 0 0}
+.step .ico{margin-top:-48px;position:relative;border:3px solid #fff}
 
 /* sector strip */
 .strip{padding:28px var(--pad);background:var(--lv);border-bottom:1px solid var(--line)}
@@ -224,7 +243,16 @@ details .body li+li{margin-top:4px}
 .wave{flex:1;display:flex;align-items:center;gap:3px;height:44px}
 .wave i{flex:1;background:var(--l);opacity:.35;border-radius:2px}
 .wave i.on{opacity:1}
-.player .ph{margin-top:18px;color:var(--l)}
+.pod-top{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.art{flex:none;width:112px;height:112px;border-radius:14px;background:linear-gradient(180deg,rgba(29,18,53,0) 40%,rgba(67,39,124,.9)),var(--img) center/cover;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:800;line-height:1.15;color:#fff}
+.player b{margin:6px 0 0}
+.ptime{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#d6cdea;margin-top:10px}
+.wave{cursor:pointer}
+.player blockquote{margin:20px 0 0;padding:14px 16px;border-left:3px solid var(--l);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;font-size:15px;color:#e6def7}
+.player blockquote.off{opacity:.55}
+.pbtn.on::after{border:0;width:16px;height:18px;margin:0;background:linear-gradient(90deg,var(--c) 0 35%,transparent 35% 65%,var(--c) 65%)}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:460px){.art{width:84px;height:84px}}
 @media(max-width:900px){.listen .wrap{grid-template-columns:1fr}}
 
 /* faq */
@@ -233,7 +261,8 @@ details .body li+li{margin-top:4px}
 .faq details .body{padding-left:20px}
 
 /* final */
-.final{text-align:center}
+.final{text-align:center;position:relative;isolation:isolate}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--img) center/cover;opacity:.16;mix-blend-mode:luminosity}
 .final h2{font-size:clamp(36px,5vw,68px);max-width:900px;margin-inline:auto}
 .final h2 em{font-style:normal;color:var(--l)}
 .final .intro p{margin:22px auto 34px;max-width:600px}
@@ -277,9 +306,10 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
       <div class="facts"><span>One day, 08:30–17:30</span><span>8–10 of your people</span><span>3–5 prioritised improvements</span><span>Executive report-out</span></div>
     </div>
     <div class="showcase rv">
-      <div class="photo" style="--img:url(hero.jpg)" role="img" aria-label="Distribution centre during peak: staff working at a parcel conveyor">
-        <span class="ph">Photo: hero.jpg (distribution centre at peak)</span>
-      </div>
+      <div class="photo" style="--img:url(media/hero-warehouse.jpg)" role="img" aria-label="Busy distribution centre during peak, with crates on conveyors and racking"></div>
+      <button class="vplay" type="button" id="vplay" aria-describedby="vmsg"><i aria-hidden="true"></i><span><b>Watch: inside a review day</b><small>2 min overview</small></span></button>
+      <div class="vmsg" id="vmsg" role="status" hidden><b>Video coming soon</b><span>A short film of a real review day will go here.</span><button type="button" id="vclose">Close</button></div>
+      <span class="vtag">Video placeholder · preview</span>
       <div class="daycard">
         <div class="t"><b>Your review day</b><small>08:30 to 17:30</small></div>
         <div><b>Understand</b><small>What happened during peak?</small></div>
@@ -299,6 +329,31 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <h2>Your dashboard shows the numbers. Not the whole story.</h2>
     <p>Peak may have looked successful on paper. Behind the service levels, your people may have been working around broken processes, absorbing costs and making decisions that never reached a report.</p>
     <a class="btn" href="#contact">Book an exploratory conversation <span>→</span></a>
+    <figure class="berg" style="margin-inline:0">
+      <svg viewBox="0 0 440 300" role="img" aria-labelledby="bergt">
+        <title id="bergt">Iceberg: KPIs above the waterline, hidden workarounds and costs below it</title>
+        <rect width="440" height="300" fill="#fff"/>
+        <rect y="92" width="440" height="208" rx="10" fill="#43277c"/>
+        <path d="M0 92 Q55 84 110 92 T220 92 T330 92 T440 92" fill="none" stroke="#bca8e8" stroke-width="3"/>
+        <path d="M170 92 L205 34 L222 52 L240 26 L272 92 Z" fill="#ebe5f4" stroke="#43277c" stroke-width="2"/>
+        <path d="M150 92 L272 92 L330 150 L318 222 L262 278 L188 284 L128 236 L112 160 Z" fill="#5b3d9c" stroke="#bca8e8" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <g font-family="Manrope,sans-serif" font-weight="800" font-size="13">
+          <text x="18" y="28" fill="#43277c">WHAT YOUR DASHBOARD SHOWS</text>
+          <text x="290" y="46" fill="#17151b" font-weight="700">Service levels</text>
+          <text x="290" y="66" fill="#17151b" font-weight="700">On-time delivery</text>
+          <text x="18" y="56" fill="#17151b" font-weight="700">Volumes handled</text>
+          <text x="18" y="122" fill="#bca8e8">WHAT ACTUALLY HAPPENED</text>
+          <g fill="#fff" font-weight="700">
+            <text x="160" y="140">Manual workarounds</text>
+            <text x="160" y="166">Overtime and recovery costs</text>
+            <text x="160" y="192">Re-keyed data</text>
+            <text x="160" y="218">Unrecorded decisions</text>
+            <text x="160" y="244">Hidden dependencies</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption><p>The review looks below the waterline, where next peak's problems start.</p></figcaption>
+    </figure>
   </div>
   <div class="grid4">
     <article class="card rv"><span class="num">#1</span><div><h3>KPIs show the outcome, not the cause.</h3><p>The decisions, dependencies and breakdowns behind the numbers stay invisible.</p></div></article>
@@ -318,18 +373,21 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
   </div>
   <div class="steps">
     <article class="step rv">
+      <div class="sp" style="--img:url(media/step-understand.jpg)" role="img" aria-label="Piles of parcels and boxes after a busy period"></div>
       <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
       <div class="k"><b>01 Understand</b><i>Morning</i></div>
       <h3>Reconstruct what happened</h3>
       <p>Map the real events of peak: the decisions, the pressure points and the moments that went better or worse than planned.</p>
     </article>
     <article class="step rv">
+      <div class="sp" style="--img:url(media/step-explore.jpg)" role="img" aria-label="Hand mapping a process on a whiteboard"></div>
       <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div>
       <div class="k"><b>02 Explore</b><i>Midday</i></div>
       <h3>Find out why it happened</h3>
       <p>Surface hidden dependencies, workarounds and recurring issues across teams, using LEGO® Serious Play® and Systems Thinking.</p>
     </article>
     <article class="step rv">
+      <div class="sp" style="--img:url(media/step-improve.jpg)" role="img" aria-label="Planning sketches and notes on a desk"></div>
       <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg></div>
       <div class="k"><b>03 Improve</b><i>Afternoon</i></div>
       <h3>Agree what to change</h3>
@@ -379,7 +437,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <div class="roles"><span>Operations management</span><span>Shift and site leaders</span><span>Planning and capacity</span><span>Warehouse and fulfilment</span><span>Network and transport</span><span>Customer service</span><span>Systems and engineering</span><span>Commercial and accounts</span></div>
     <div class="spon"><b>+1</b><p>An executive sponsor opens the day and returns for the final report-out.</p></div>
   </div>
-  <div class="photo rv" style="--img:url(workers.jpg)" role="img" aria-label="Cross-functional warehouse team on the shop floor"><span class="ph">Photo: cross-functional team collaborating</span></div>
+  <div class="photo rv" style="--img:url(media/team-workshop.jpg)" role="img" aria-label="Cross-functional team mapping ideas on sticky notes in a workshop"></div>
 </div></section>
 
 <!-- AGENDA -->
@@ -453,14 +511,21 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
   <div class="rv">
     <span class="eyebrow">Listen</span>
     <h2 style="font-size:clamp(28px,3vw,40px)">Why your next peak should start with what you learned from the last.</h2>
-    <p class="mut" style="margin-top:16px">Jan explores why peak problems repeat in your sector. Choose yours:</p>
+    <p class="mut" style="margin-top:16px">Our podcast explores why peak problems repeat in your sector, and what the numbers leave out. Choose yours:</p>
     <div class="sects" role="group" aria-label="Choose your sector" id="sects"></div>
   </div>
   <div class="player rv">
-    <small id="psec">Freight forwarding</small>
-    <b id="pq">Your shipment missed its cut-off. But was the carrier really the problem?</b>
-    <div class="pctl"><button class="pbtn" type="button" aria-label="Play episode (preview only)"></button><div class="wave" id="wave"></div></div>
-    <span class="ph">Audio embed placeholder: connect the hosted episode here</span>
+    <div class="pod-top">
+      <div class="art" style="--img:url(media/podcast-mic.jpg)" role="img" aria-label="Podcast studio microphone"><span>Post-Peak<br>Podcast</span></div>
+      <div><small id="psec">Freight forwarding</small><b id="pq">Your shipment missed its cut-off. But was the carrier really the problem?</b></div>
+    </div>
+    <div class="pctl">
+      <button class="pbtn" type="button" id="pbtn" aria-label="Play highlight"></button>
+      <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0"></div>
+    </div>
+    <div class="ptime"><span id="pcur">0:00</span><span id="pinfo">Highlight · 0:49 of a 6-min episode</span></div>
+    <blockquote id="pquote">“Maybe an API is down and your night-shift customs clerk has been manually re-keying data, forty minutes per shipment. It wasn't simply a carrier failure at all.”</blockquote>
+    <audio id="aud" preload="metadata" src="media/podcast-freight-highlight.mp3"></audio>
   </div>
 </div></section>
 
@@ -478,7 +543,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
 </div></section>
 
 <!-- FINAL CTA -->
-<section class="dark final" id="contact"><div class="wrap">
+<section class="dark final" id="contact" style="--img:url(media/port-aerial.jpg)"><div class="wrap">
   <div class="intro center rv">
     <span class="eyebrow">Next step</span>
     <h2>Make your next peak <em>better than your last.</em></h2>
@@ -500,7 +565,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     <div><h4>The review</h4><ul><li><a href="#problem">The problem</a></li><li><a href="#how">How it works</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#agenda">The day</a></li><li><a href="#offer">The offer</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top">Privacy policy</a></li></ul></div>
   </div>
-  <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
+  <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>Photography: Unsplash.</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
 </div></footer>
 
 <script>
@@ -517,17 +582,41 @@ footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-betw
     const m=el.getAttribute('style').match(/url\(([^)]+)\)/); if(!m) return;
     const i=new Image(); i.onload=()=>{const p=el.querySelector('.ph'); if(p) p.remove()}; i.src=m[1];
   });
+  // Video placeholder
+  const vm=document.getElementById('vmsg');
+  document.getElementById('vplay').addEventListener('click',()=>{vm.hidden=false;document.getElementById('vclose').focus()});
+  document.getElementById('vclose').addEventListener('click',()=>{vm.hidden=true;document.getElementById('vplay').focus()});
+
+  // Podcast highlight player: only freight forwarding has audio so far
   const eps=[
-    ['Freight forwarding','Your shipment missed its cut-off. But was the carrier really the problem?'],
-    ['Contract logistics','You hit your service targets. So why did you lose money on the contract?'],
-    ['Parcel networks','Your dashboards show the failures. Do they show what kept your network running?'],
-    ['Out-of-home delivery','Your lockers are full. But your parcels still need somewhere to go.'],
-    ['E-commerce','Your website delivered the orders. Could your fulfilment keep its promises?']
+    {s:'Freight forwarding',q:'Your shipment missed its cut-off. But was the carrier really the problem?',a:true},
+    {s:'Contract logistics',q:'You hit your service targets. So why did you lose money on the contract?'},
+    {s:'Parcel networks',q:'Your dashboards show the failures. Do they show what kept your network running?'},
+    {s:'Out-of-home delivery',q:'Your lockers are full. But your parcels still need somewhere to go.'},
+    {s:'E-commerce',q:'Your website delivered the orders. Could your fulfilment keep its promises?'}
   ];
-  const s=document.getElementById('sects');
-  s.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e[0]}</button>`).join('');
-  s.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const e=eps[b.dataset.i];document.getElementById('psec').textContent=e[0];document.getElementById('pq').textContent=e[1];});
-  document.getElementById('wave').innerHTML=Array.from({length:44},(_,i)=>`<i class="${i<9?'on':''}" style="height:${22+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45)))}%"></i>`).join('');
+  const $=i=>document.getElementById(i),aud=$('aud'),pb=$('pbtn'),wv=$('wave'),N=44;
+  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  wv.innerHTML=Array.from({length:N},(_,i)=>`<i style="height:${22+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45)))}%"></i>`).join('');
+  const bars=wv.querySelectorAll('i');
+  const draw=()=>{const d=aud.duration||49,f=aud.currentTime/d;bars.forEach((b,i)=>b.classList.toggle('on',i<f*N));$('pcur').textContent=fmt(aud.currentTime);wv.setAttribute('aria-valuenow',Math.round(aud.currentTime))};
+  const setBtn=on=>{pb.classList.toggle('on',on);pb.setAttribute('aria-label',on?'Pause highlight':'Play highlight')};
+  pb.addEventListener('click',()=>{if(aud.paused){aud.play().then(()=>setBtn(true)).catch(()=>{$('pinfo').textContent='Playback was blocked by the browser'})}else{aud.pause();setBtn(false)}});
+  aud.addEventListener('timeupdate',draw);
+  aud.addEventListener('ended',()=>{setBtn(false);aud.currentTime=0;draw()});
+  const seek=f=>{if(!eps[cur].a)return;aud.currentTime=Math.max(0,Math.min(1,f))*(aud.duration||49);draw()};
+  wv.addEventListener('click',e=>{const r=wv.getBoundingClientRect();seek((e.clientX-r.left)/r.width)});
+  wv.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();seek((aud.currentTime+(e.key=='ArrowRight'?5:-5))/(aud.duration||49))}});
+  let cur=0;
+  const sel=i=>{cur=i;const e=eps[i];aud.pause();setBtn(false);
+    $('psec').textContent=e.s;$('pq').textContent=e.q;pb.disabled=!e.a;
+    $('pinfo').textContent=e.a?'Highlight · 0:49 of a 6-min episode':'Episode coming soon';
+    $('pquote').classList.toggle('off',!e.a);$('pquote').hidden=!e.a;
+    s2.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};
+  const s2=$('sects');
+  s2.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e.s}</button>`).join('');
+  s2.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sel(+b.dataset.i)});
+  draw();
 }
 </script>
 </body>
