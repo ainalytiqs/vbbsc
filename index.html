@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Peak Performance Review | VBBSC</title>
+<meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#43277c;--pd:#2f1b58;--pdd:#1d1235;--l:#bca8e8;--lv:#f4f1f8;--lv2:#ebe5f4;
+  --c:#17151b;--ink:#17151b;--mut:#5a5466;--line:#e2dcec;--w:#fff;
+  --r:14px;--pad:max(5vw,20px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--w);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.035em}
+h2{font-size:clamp(32px,3.9vw,54px);letter-spacing:-.03em}
+h3{font-size:clamp(19px,1.6vw,22px);line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin-inline:auto}
+section{padding:clamp(72px,9vw,128px) var(--pad)}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--p);margin-bottom:18px}
+.dark .eyebrow{color:var(--l)}
+.intro{max-width:720px}
+.intro.center{margin-inline:auto;text-align:center}
+.intro p{font-size:clamp(17px,1.35vw,19px);color:var(--mut);margin:20px 0 0}
+.dark{background:radial-gradient(1200px 600px at 85% 110%,rgba(188,168,232,.22),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(67,39,124,.9),transparent 70%),var(--pdd);color:var(--w)}
+.dark .intro p,.dark .mut{color:#d6cdea}
+.soft{background:var(--lv)}
+.ph{display:inline-block;border:1.5px dashed currentColor;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700;opacity:.8}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;background:var(--p);color:var(--w);font:700 15.5px/1 Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 24px -10px rgba(67,39,124,.7)}
+.btn:hover{background:var(--pd);transform:translateY(-1px)}
+.btn.lt{background:var(--l);color:var(--c);box-shadow:0 10px 34px -10px rgba(188,168,232,.8)}
+.btn.lt:hover{background:#cdbdf0}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:1.5px solid currentColor;opacity:.9}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn span{transition:transform .2s}.btn:hover span{transform:translateX(3px)}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px;border-radius:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* top bar + nav */
+.bar{background:var(--l);color:var(--c);text-align:center;font-size:13px;font-weight:700;padding:8px 16px}
+nav{position:sticky;top:0;z-index:30;background:rgba(29,18,53,.92);backdrop-filter:blur(12px);color:var(--w);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:70px;padding-inline:var(--pad);max-width:1300px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font-weight:500;font-size:11.5px;letter-spacing:0;color:#cfc6e3}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14.5px;font-weight:600}
+nav ul a{text-decoration:none;color:#d8d1e6}nav ul a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:980px){nav ul{display:none}nav .btn{margin-left:auto}}
+@media(max-width:520px){.logo small{display:none}nav .btn{padding:0 14px;font-size:13px}}
+
+/* hero */
+.hero{padding-top:clamp(64px,8vw,112px);padding-bottom:0;text-align:center;overflow:hidden}
+.hero .intro{max-width:880px}
+.hero h1 em{font-style:normal;color:var(--l)}
+.hero .intro p{font-size:clamp(18px,1.6vw,21px);max-width:640px;margin:24px auto 34px}
+.hero .cta-row{justify-content:center}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;font-size:14.5px;font-weight:700;color:#e6def7}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--l)}
+.showcase{position:relative;max-width:1060px;margin:clamp(48px,6vw,72px) auto 0;border-radius:18px 18px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -30px 80px -30px rgba(188,168,232,.45)}
+.photo{position:relative;background:var(--img,none) center/cover no-repeat,linear-gradient(135deg,#3a2470,#1d1235 55%,#5b3d9c);}
+.photo .ph{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:var(--p);opacity:1;border-color:var(--p);z-index:2}
+.showcase .photo{aspect-ratio:16/8}
+.showcase .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,18,53,0) 35%,rgba(29,18,53,.92))}
+.daycard{position:absolute;left:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,28px);z-index:2;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;text-align:left}
+.daycard>div{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px}
+.daycard .t{background:var(--l);color:var(--c);border:0}
+.daycard b{display:block;font-size:clamp(15px,1.5vw,19px);font-weight:800}
+.daycard small{font-size:13px;color:#e0d8f0}
+.daycard .t small{color:var(--pd);font-weight:700}
+@media(max-width:760px){.daycard{grid-template-columns:1fr 1fr}.showcase .photo{aspect-ratio:4/5}}
+
+/* sector strip */
+.strip{padding:28px var(--pad);background:var(--lv);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 36px}
+.strip p{margin:0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.strip span{font-weight:800;font-size:15.5px;color:var(--p);letter-spacing:-.01em}
+
+/* problem */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.two .intro{position:sticky;top:110px}
+.two .intro .btn{margin-top:30px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px)}
+.grid4 .card{min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.num{font-weight:800;font-size:15px;color:var(--p)}
+.card p{color:var(--mut);font-size:15.5px;margin:10px 0 0}
+.quote{grid-column:1/-1;background:var(--p);color:var(--w);border-color:var(--p)}
+.quote p{color:#e6def7;font-size:16px}
+.quote h3{font-size:clamp(20px,2vw,26px)}
+@media(max-width:900px){.two{grid-template-columns:1fr}.two .intro{position:static}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.grid4 .card{min-height:0}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px)}
+.step{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(24px,2.6vw,34px);position:relative}
+.step .k{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.step .k b{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--p)}
+.step .k i{font-style:normal;font-size:13px;font-weight:700;color:var(--mut);background:var(--lv);padding:4px 10px;border-radius:99px}
+.step p{color:var(--mut);font-size:15.5px;margin:10px 0 0}
+.step .ico{width:46px;height:46px;border-radius:12px;background:var(--lv2);display:grid;place-items:center;margin-bottom:18px}
+.method{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:28px;font-size:14px;color:#d6cdea}
+.method b{color:#fff}
+.center-cta{text-align:center;margin-top:clamp(40px,5vw,56px)}
+.center-cta p{font-weight:700;margin-bottom:14px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+
+/* outputs */
+.outs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px)}
+.outs .card{grid-column:span 2;display:flex;flex-direction:column;gap:14px;background:var(--lv);border:0}
+.outs .card.big{grid-column:span 3;background:var(--p);color:#fff}
+.outs .card.big.ch{background:var(--c)}
+.outs .card.big p{color:#e0d8f0}
+.outs .stat{font-size:clamp(64px,7vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--l)}
+.outs .card .num{font-size:13px}
+.outs .card.big .num{color:var(--l)}
+@media(max-width:900px){.outs{grid-template-columns:1fr}.outs .card,.outs .card.big{grid-column:auto}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:960px;margin:clamp(40px,5vw,56px) auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;background:#fff}
+.cmp>div{padding:clamp(26px,3.4vw,44px)}
+.cmp .us{background:radial-gradient(500px 300px at 100% 100%,rgba(188,168,232,.35),transparent 60%),var(--pdd);color:#fff}
+.cmp h3{margin-bottom:20px}
+.cmp .us h3{color:var(--l)}
+.cmp .them h3{color:#8a8396}
+.cmp ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.cmp li{display:flex;gap:12px;font-weight:600;font-size:16px;line-height:1.4}
+.cmp .us li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--l);color:var(--c);display:grid;place-items:center;font-size:12px;font-weight:800}
+.cmp .them li{color:#8a8396}
+.cmp .them li::before{content:"–";flex:none;width:22px;text-align:center}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;border:3px solid #fff}
+.note{max-width:640px;margin:28px auto 0;text-align:center;color:var(--mut);font-size:16px}
+@media(max-width:720px){.cmp{grid-template-columns:1fr}.vs{top:auto;bottom:auto;display:none}}
+
+/* people */
+.ppl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}
+.roles span{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:700;font-size:15px}
+.roles span::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--p);transform:rotate(45deg)}
+.spon{display:flex;gap:16px;align-items:center;margin-top:14px;background:var(--p);color:#fff;border-radius:12px;padding:16px 18px}
+.spon b{font-size:30px;font-weight:800;color:var(--l);line-height:1}
+.spon p{margin:0;font-size:15px}
+.ppl .photo{border-radius:18px;aspect-ratio:4/5;overflow:hidden}
+.ppl .photo .ph{top:auto;bottom:14px}
+@media(max-width:900px){.ppl{grid-template-columns:1fr}.ppl .photo{aspect-ratio:16/10}}
+@media(max-width:460px){.roles{grid-template-columns:1fr}}
+
+/* agenda */
+.agenda{display:grid;gap:10px}
+details{background:var(--lv);border-radius:12px;border:1px solid transparent;transition:border-color .2s,background .2s}
+.soft details{background:#fff;border-color:var(--line)}
+details[open]{background:#fff;border-color:var(--line);box-shadow:0 12px 30px -18px rgba(67,39,124,.35)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .tm{flex:none;font-size:13px;font-weight:800;color:var(--p);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;min-width:62px;text-align:center}
+details[open] summary .tm{background:var(--p);color:#fff;border-color:var(--p)}
+summary h3{flex:1;font-size:clamp(17px,1.4vw,19px)}
+summary .tag{font-size:12.5px;font-weight:700;color:var(--mut)}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#fff;color:var(--p);font-weight:700;font-size:20px;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--lv)}
+details .body{padding:0 20px 20px 98px;color:var(--mut);font-size:15.5px}
+details .body ul{margin:0;padding-left:18px}
+details .body li+li{margin-top:4px}
+@media(max-width:600px){summary .tag{display:none}details .body{padding-left:20px}}
+
+/* facilitators */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(40px,5vw,56px)}
+.person{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.person .photo{aspect-ratio:4/3.4;background:repeating-linear-gradient(135deg,#e6dff1 0 14px,#ede8f5 14px 28px)}
+.person .photo .ph{top:auto;bottom:12px}
+.person .in{padding:22px 24px 26px}
+.person .role{color:var(--p);font-weight:700;font-size:14px;margin:6px 0 12px}
+.person p{color:var(--mut);font-size:15px;margin:0}
+.person.lead{grid-row:span 1}
+.approach{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--p);color:#fff;border-radius:var(--r);padding:22px 26px}
+.approach b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--l)}
+.approach p{margin:0;color:#e6def7}
+@media(max-width:900px){.team{grid-template-columns:1fr}.person .photo{aspect-ratio:16/9}.approach{grid-template-columns:1fr;gap:6px}}
+
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1060px;margin:clamp(40px,5vw,56px) auto 0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(29,18,53,.5)}
+.offer .l{padding:clamp(28px,3.4vw,44px);background:radial-gradient(500px 340px at 100% 110%,rgba(188,168,232,.45),transparent 60%),var(--pdd);color:#fff;display:flex;flex-direction:column;gap:18px}
+.offer .l h3{font-size:clamp(24px,2.4vw,30px)}
+.offer .l p{color:#d6cdea;margin:0;font-size:15.5px}
+.offer .price{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:auto}
+.offer .price small{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:#d6cdea;margin-top:8px}
+.offer .l .btn{width:100%}
+.offer .l .fine{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#d6cdea}
+.offer .r{padding:clamp(28px,3.4vw,44px)}
+.offer .r h4{font-size:15px;color:var(--p);margin-bottom:18px}
+.inc{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.inc li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.inc li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--lv2);color:var(--p);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.inc b{display:block;font-size:16px}
+.inc span{color:var(--mut);font-size:14.5px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1060px;margin:14px auto 0}
+.trio .card{background:#fff}
+.trio h3{font-size:18px}
+@media(max-width:860px){.offer{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+
+/* listen */
+.listen{padding-block:clamp(56px,7vw,88px)}
+.listen .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.sects{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.sects button{font:700 14px Manrope,sans-serif;min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e0d8f0;cursor:pointer}
+.sects button[aria-pressed=true]{background:var(--l);color:var(--c);border-color:var(--l)}
+.player{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(22px,2.8vw,32px)}
+.player small{color:var(--l);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.player b{display:block;font-size:clamp(19px,1.7vw,23px);line-height:1.3;margin:8px 0 22px}
+.pctl{display:flex;align-items:center;gap:16px}
+.pbtn{width:52px;height:52px;border-radius:50%;background:var(--l);border:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.pbtn::after{content:"";border-left:15px solid var(--c);border-block:9px solid transparent;margin-left:4px}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:44px}
+.wave i{flex:1;background:var(--l);opacity:.35;border-radius:2px}
+.wave i.on{opacity:1}
+.player .ph{margin-top:18px;color:var(--l)}
+@media(max-width:900px){.listen .wrap{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:clamp(40px,5vw,56px) auto 0;display:grid;gap:10px}
+.faq summary h3{font-size:clamp(17px,1.4vw,19px)}
+.faq details .body{padding-left:20px}
+
+/* final */
+.final{text-align:center}
+.final h2{font-size:clamp(36px,5vw,68px);max-width:900px;margin-inline:auto}
+.final h2 em{font-style:normal;color:var(--l)}
+.final .intro p{margin:22px auto 34px;max-width:600px}
+.final .cta-row{justify-content:center}
+.mail{display:inline-block;margin-top:22px;font-weight:700;color:#fff;text-decoration:none;border-bottom:2px solid var(--l)}
+.final .ph{color:var(--l);margin-top:14px}
+
+footer{background:var(--c);color:#cfc6e3;padding:clamp(48px,6vw,72px) var(--pad) 28px;font-size:15px}
+footer .g{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:40px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .bot{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;margin-top:48px;padding-top:22px;border-top:1px solid #2f2b37;font-size:13px}
+@media(max-width:760px){footer .g{grid-template-columns:1fr}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">Mock-up for review. Dashed boxes mark content still to be supplied.</div>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top" aria-label="VBBSC home"><svg width="36" height="36" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#fff"/><path d="M26 11.5a9.5 9.5 0 1 0 0 15" fill="none" stroke="#43277c" stroke-width="4.4"/><path d="M16.5 12v14h4a3.5 3.5 0 0 0 0-7h-4h3.4a3.5 3.5 0 0 0 0-7Z" fill="none" stroke="#43277c" stroke-width="2.8"/></svg><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
+  <ul><li><a href="#problem">The problem</a></li><li><a href="#how">How it works</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#agenda">The day</a></li><li><a href="#offer">The offer</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn lt" href="#contact">Book a conversation</a>
+</div></nav>
+
+<main>
+<!-- HERO -->
+<header class="dark hero" id="top">
+  <div class="wrap">
+    <div class="intro center">
+      <span class="eyebrow">Post-Peak Performance Review</span>
+      <h1>Peak is over. <em>Do you know what really happened?</em></h1>
+      <p>A facilitated one-day review that brings together the people who ran peak to find the hidden issues, keep what worked and agree the 3–5 improvements that matter before next peak.</p>
+      <div class="cta-row"><a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a><a class="btn ghost" href="#how">See how the day works</a></div>
+      <div class="facts"><span>One day, 08:30–17:30</span><span>8–10 of your people</span><span>3–5 prioritised improvements</span><span>Executive report-out</span></div>
+    </div>
+    <div class="showcase rv">
+      <div class="photo" style="--img:url(hero.jpg)" role="img" aria-label="Distribution centre during peak: staff working at a parcel conveyor">
+        <span class="ph">Photo: hero.jpg (distribution centre at peak)</span>
+      </div>
+      <div class="daycard">
+        <div class="t"><b>Your review day</b><small>08:30 to 17:30</small></div>
+        <div><b>Understand</b><small>What happened during peak?</small></div>
+        <div><b>Explore</b><small>Why did it happen?</small></div>
+        <div><b>Improve</b><small>What should change?</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap"><p>Built for logistics operations in</p><span>Freight forwarding</span><span>Contract logistics</span><span>Parcel networks</span><span>Out-of-home delivery</span><span>E-commerce fulfilment</span></div></div>
+
+<!-- PROBLEM -->
+<section class="soft" id="problem"><div class="wrap two">
+  <div class="intro rv">
+    <span class="eyebrow">The problem</span>
+    <h2>Your dashboard shows the numbers. Not the whole story.</h2>
+    <p>Peak may have looked successful on paper. Behind the service levels, your people may have been working around broken processes, absorbing costs and making decisions that never reached a report.</p>
+    <a class="btn" href="#contact">Book an exploratory conversation <span>→</span></a>
+  </div>
+  <div class="grid4">
+    <article class="card rv"><span class="num">#1</span><div><h3>KPIs show the outcome, not the cause.</h3><p>The decisions, dependencies and breakdowns behind the numbers stay invisible.</p></div></article>
+    <article class="card rv"><span class="num">#2</span><div><h3>Your people quietly compensate.</h3><p>Experienced staff find workarounds to keep things moving, and those workarounds hide problems until next peak.</p></div></article>
+    <article class="card rv"><span class="num">#3</span><div><h3>Internal reviews come too late.</h3><p>They turn into departmental discussions and rarely end with shared priorities.</p></div></article>
+    <article class="card rv"><span class="num">#4</span><div><h3>The same problems return every year.</h3><p>Lessons live in people's heads, not in a plan the whole business has agreed.</p></div></article>
+    <article class="card quote rv"><h3>A successful peak doesn't necessarily mean your operation worked well.</h3><p>It might mean your people worked exceptionally hard to compensate for a system that didn't.</p></article>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="dark" id="how"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">How it works</span>
+    <h2>One focused day. Three clear stages.</h2>
+    <p>Led by Jan van Breen and independent operations specialists, the review brings the people who planned, managed and ran peak into one room, chosen for what they know, not their seniority.</p>
+  </div>
+  <div class="steps">
+    <article class="step rv">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="k"><b>01 Understand</b><i>Morning</i></div>
+      <h3>Reconstruct what happened</h3>
+      <p>Map the real events of peak: the decisions, the pressure points and the moments that went better or worse than planned.</p>
+    </article>
+    <article class="step rv">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div>
+      <div class="k"><b>02 Explore</b><i>Midday</i></div>
+      <h3>Find out why it happened</h3>
+      <p>Surface hidden dependencies, workarounds and recurring issues across teams, using LEGO® Serious Play® and Systems Thinking.</p>
+    </article>
+    <article class="step rv">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg></div>
+      <div class="k"><b>03 Improve</b><i>Afternoon</i></div>
+      <h3>Agree what to change</h3>
+      <p>Turn the day's insight into 3–5 prioritised improvements and a short set of guiding principles, presented to your executive sponsor.</p>
+    </article>
+  </div>
+  <div class="method"><span><b>Executive sponsor</b> opens the day</span><span><b>Independent</b> external facilitation</span><span><b>Report-out</b> to leadership at close</span></div>
+  <div class="center-cta rv"><p>Ready to learn from this peak?</p><a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a></div>
+</div></section>
+
+<!-- OUTCOMES -->
+<section id="outcomes"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">What leadership gets</span>
+    <h2>Not another report. A clear plan for what to improve.</h2>
+    <p>The aim isn't a long document that sits on a shelf. It's a shared understanding of what happened and a focused set of priorities for what comes next.</p>
+  </div>
+  <div class="outs">
+    <article class="card big rv"><span class="num">Prioritised improvement opportunities</span><div class="stat">3–5</div><p>A focused list of practical areas to address, rather than an overwhelming list of recommendations.</p></article>
+    <article class="card big ch rv"><span class="num">Guiding principles</span><div class="stat">5–7</div><p>Simple principles that help teams make better decisions when operational pressure returns.</p></article>
+    <article class="card rv"><span class="num">01</span><h3>Shared lessons learned</h3><p>What worked, what didn't, and what should be repeated elsewhere.</p></article>
+    <article class="card rv"><span class="num">02</span><h3>Visibility of hidden workarounds</h3><p>How informal decisions and fixes interact with your formal operation.</p></article>
+    <article class="card rv"><span class="num">03</span><h3>Executive report-out</h3><p>Findings and written recommendations, presented to your executive sponsor on the day.</p></article>
+  </div>
+</div></section>
+
+<!-- COMPARISON -->
+<section class="soft" id="compare"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">Why it's different</span>
+    <h2>Go beyond what internal reviews can tell you.</h2>
+  </div>
+  <div class="cmp rv">
+    <div class="us"><h3>VBBSC Post-Peak Review</h3><ul><li>Frontline operational experience</li><li>Cross-functional, in one room</li><li>Looks beyond the reported numbers</li><li>Examines successes and failures</li><li>3–5 prioritised improvements</li></ul></div>
+    <div class="them"><h3>Typical internal review</h3><ul><li>Management perspectives</li><li>Departmental feedback</li><li>Focus on reported KPIs</li><li>Concentrates on failures</li><li>Long reports, broad recommendations</li></ul></div>
+    <span class="vs" aria-hidden="true">VS</span>
+  </div>
+  <p class="note rv">The review complements your existing processes. It adds an independent, cross-functional view that is neutral and blame-free, so issues come out that otherwise stay hidden.</p>
+</div></section>
+
+<!-- WHO'S IN THE ROOM -->
+<section id="people"><div class="wrap ppl">
+  <div class="rv">
+    <span class="eyebrow">Who's in the room</span>
+    <h2>The people with the answers aren't always in the boardroom.</h2>
+    <p class="mut" style="color:var(--mut);margin-top:20px;font-size:18px">8–10 people who experienced peak first-hand, selected for their operational knowledge, not their seniority.</p>
+    <div class="roles"><span>Operations management</span><span>Shift and site leaders</span><span>Planning and capacity</span><span>Warehouse and fulfilment</span><span>Network and transport</span><span>Customer service</span><span>Systems and engineering</span><span>Commercial and accounts</span></div>
+    <div class="spon"><b>+1</b><p>An executive sponsor opens the day and returns for the final report-out.</p></div>
+  </div>
+  <div class="photo rv" style="--img:url(workers.jpg)" role="img" aria-label="Cross-functional warehouse team on the shop floor"><span class="ph">Photo: cross-functional team collaborating</span></div>
+</div></section>
+
+<!-- AGENDA -->
+<section class="soft" id="agenda"><div class="wrap two">
+  <div class="intro rv">
+    <span class="eyebrow">Your review day</span>
+    <h2>What happens on the day.</h2>
+    <p>A structured, facilitated programme. Jan's team handles the preparation, facilitation, analysis and written recommendations. Your people bring the experience.</p>
+    <a class="btn" href="#contact">Book an exploratory conversation <span>→</span></a>
+    <p style="font-size:14px;margin-top:18px"><span class="ph" style="color:var(--p)">Indicative timings: confirm final agenda</span></p>
+  </div>
+  <div class="agenda rv">
+    <details open><summary><span class="tm">08:30</span><h3>Opening with your executive sponsor</h3><span class="tag">30 min</span></summary><div class="body"><ul><li>Why this review matters to the business</li><li>Ground rules: independent, open and blame-free</li></ul></div></details>
+    <details><summary><span class="tm">09:00</span><h3>Understand: reconstruct peak</h3><span class="tag">Morning</span></summary><div class="body"><ul><li>Build the real timeline of peak, team by team</li><li>Mark the pressure points, decisions and near misses</li><li>Capture what went better than planned</li></ul></div></details>
+    <details><summary><span class="tm">11:00</span><h3>Explore: dependencies and workarounds</h3><span class="tag">Midday</span></summary><div class="body"><ul><li>Model the operation with LEGO® Serious Play®</li><li>Use Systems Thinking to connect causes across teams</li><li>Make informal workarounds visible</li></ul></div></details>
+    <details><summary><span class="tm">13:45</span><h3>Improve: agree priorities</h3><span class="tag">Afternoon</span></summary><div class="body"><ul><li>Prioritise the 3–5 improvements with the most impact</li><li>Define 5–7 guiding principles for next peak</li><li>Decide what to keep and repeat</li></ul></div></details>
+    <details><summary><span class="tm">16:30</span><h3>Executive report-out</h3><span class="tag">60 min</span></summary><div class="body"><ul><li>Findings presented to the executive sponsor</li><li>Agreed priorities and next steps</li><li>Written recommendations follow</li></ul></div></details>
+  </div>
+</div></section>
+
+<!-- FACILITATORS -->
+<section id="facilitators"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">Your facilitators</span>
+    <h2>Operational experience. An independent perspective.</h2>
+  </div>
+  <div class="team">
+    <article class="person rv"><div class="photo"><span class="ph">Professional photo of Jan</span></div><div class="in"><h3>Jan van Breen</h3><div class="role">Founder, VBBSC · Lead facilitator</div><p><span class="ph" style="color:var(--p)">Short bio, logistics experience and credentials</span></p></div></article>
+    <article class="person rv"><div class="photo"><span class="ph">Photo</span></div><div class="in"><h3><span class="ph" style="color:var(--p)">Name</span></h3><div class="role">Systems Thinking specialist</div><p><span class="ph" style="color:var(--p)">Short bio</span></p></div></article>
+    <article class="person rv"><div class="photo"><span class="ph">Photo</span></div><div class="in"><h3><span class="ph" style="color:var(--p)">Name</span></h3><div class="role">Logistics operations specialist</div><p><span class="ph" style="color:var(--p)">Short bio</span></p></div></article>
+  </div>
+  <div class="approach rv"><b>Our approach</b><p>Independent, structured and blame-free. We guide the conversation; your people supply the answers.</p></div>
+</div></section>
+
+<!-- OFFER -->
+<section class="soft" id="offer"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">The offer</span>
+    <h2>One day. A clear plan for next peak.</h2>
+    <p>A standalone, fixed-scope engagement. No ongoing consultancy commitment required.</p>
+  </div>
+  <div class="offer rv">
+    <div class="l">
+      <h3>Post-Peak Performance Review</h3>
+      <p>For logistics and supply chain leaders who want to understand what really happened during peak, and act on it.</p>
+      <div class="price">One day<small>08:30–17:30 · on your site or nearby</small></div>
+      <span class="ph" style="color:var(--l)">Price or "price on request" to be confirmed</span>
+      <a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a>
+      <div class="fine"><span>✓ Standalone engagement</span><span>✓ No follow-on commitment</span></div>
+    </div>
+    <div class="r">
+      <h4>What's included</h4>
+      <ul class="inc">
+        <li><div><b>Preparation with your team</b><span>We review your peak plans and relevant operational data before the day.</span></div></li>
+        <li><div><b>Full-day facilitation</b><span>Led by Jan van Breen with independent operations specialists.</span></div></li>
+        <li><div><b>LEGO® Serious Play® and Systems Thinking</b><span>Methods and materials that make dependencies and issues visible.</span></div></li>
+        <li><div><b>3–5 prioritised improvements and 5–7 guiding principles</b><span>Agreed by the people who run your operation.</span></div></li>
+        <li><div><b>Executive report-out and written recommendations</b><span>Presented on the day, with a written summary to follow.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="trio">
+    <div class="card rv"><h3>Independent and neutral</h3><p>An external view that encourages open discussion without blame.</p></div>
+    <div class="card rv"><h3>Frontline, not just boardroom</h3><p>The people who lived peak help reconstruct what happened.</p></div>
+    <div class="card rv"><h3>Fast and focused</h3><p>One day, a defined process and practical outputs.</p></div>
+  </div>
+</div></section>
+
+<!-- LISTEN -->
+<section class="dark listen" id="podcast"><div class="wrap">
+  <div class="rv">
+    <span class="eyebrow">Listen</span>
+    <h2 style="font-size:clamp(28px,3vw,40px)">Why your next peak should start with what you learned from the last.</h2>
+    <p class="mut" style="margin-top:16px">Jan explores why peak problems repeat in your sector. Choose yours:</p>
+    <div class="sects" role="group" aria-label="Choose your sector" id="sects"></div>
+  </div>
+  <div class="player rv">
+    <small id="psec">Freight forwarding</small>
+    <b id="pq">Your shipment missed its cut-off. But was the carrier really the problem?</b>
+    <div class="pctl"><button class="pbtn" type="button" aria-label="Play episode (preview only)"></button><div class="wave" id="wave"></div></div>
+    <span class="ph">Audio embed placeholder: connect the hosted episode here</span>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="intro center rv"><span class="eyebrow">FAQ</span><h2>Before you bring your team together.</h2></div>
+  <div class="faq rv">
+    <details open><summary><h3>How much time do we need to commit?</h3></summary><div class="body"><p>One focused day, from 08:30 to 17:30. Jan's team handles preparation, facilitation, analysis and the written recommendations.</p></div></details>
+    <details><summary><h3>Who should participate?</h3></summary><div class="body"><p>8–10 people who planned, managed and operated peak, chosen for their first-hand operational knowledge, plus an executive sponsor who opens and closes the day.</p></div></details>
+    <details><summary><h3>Does this replace our internal review?</h3></summary><div class="body"><p>No. It complements your existing reviews by adding an independent, cross-functional and frontline perspective.</p></div></details>
+    <details><summary><h3>Is this just a LEGO workshop?</h3></summary><div class="body"><p>No. LEGO Serious Play and Systems Thinking are facilitation tools that make operational dependencies and issues visible. The value is in the insights and the recommendations.</p></div></details>
+    <details><summary><h3>What preparation is required?</h3></summary><div class="body"><p>Your existing peak plans and relevant operational data. Jan's team handles the rest.</p></div></details>
+    <details><summary><h3>Do we need to commit to further consultancy?</h3></summary><div class="body"><p>No. The Post-Peak Performance Review is a standalone engagement.</p></div></details>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="dark final" id="contact"><div class="wrap">
+  <div class="intro center rv">
+    <span class="eyebrow">Next step</span>
+    <h2>Make your next peak <em>better than your last.</em></h2>
+    <p>You've already invested the time and effort to get through peak. Speak with Jan van Breen about making sure the lessons don't get lost.</p>
+    <div class="cta-row"><a class="btn lt" href="#contact" data-booking="placeholder">Book an exploratory conversation <span>→</span></a></div>
+    <div><span class="ph">Booking URL to be supplied</span></div>
+    <a class="mail" href="mailto:jan.van.breen@vbbsc.eu">jan.van.breen@vbbsc.eu</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="g">
+    <div>
+      <a class="logo" href="#top"><svg width="36" height="36" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#fff"/><path d="M26 11.5a9.5 9.5 0 1 0 0 15" fill="none" stroke="#43277c" stroke-width="4.4"/><path d="M16.5 12v14h4a3.5 3.5 0 0 0 0-7h-4h3.4a3.5 3.5 0 0 0 0-7Z" fill="none" stroke="#43277c" stroke-width="2.8"/></svg><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
+      <p style="margin-top:18px;max-width:44ch">Independent, facilitated operational performance reviews for logistics and supply chain businesses. Learn from this peak, before the next one.</p>
+      <a href="mailto:jan.van.breen@vbbsc.eu" style="color:#fff;font-weight:700">jan.van.breen@vbbsc.eu</a>
+    </div>
+    <div><h4>The review</h4><ul><li><a href="#problem">The problem</a></li><li><a href="#how">How it works</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#agenda">The day</a></li><li><a href="#offer">The offer</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#contact">Book a conversation</a></li><li><a href="#podcast">Podcast</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
+</div></footer>
+
+<script>
+{
+  const d=document.documentElement;
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+    setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),4000);
+  }
+  // Hide the photo label once a real image has loaded
+  document.querySelectorAll('.photo[style*="--img"]').forEach(el=>{
+    const m=el.getAttribute('style').match(/url\(([^)]+)\)/); if(!m) return;
+    const i=new Image(); i.onload=()=>{const p=el.querySelector('.ph'); if(p) p.remove()}; i.src=m[1];
+  });
+  const eps=[
+    ['Freight forwarding','Your shipment missed its cut-off. But was the carrier really the problem?'],
+    ['Contract logistics','You hit your service targets. So why did you lose money on the contract?'],
+    ['Parcel networks','Your dashboards show the failures. Do they show what kept your network running?'],
+    ['Out-of-home delivery','Your lockers are full. But your parcels still need somewhere to go.'],
+    ['E-commerce','Your website delivered the orders. Could your fulfilment keep its promises?']
+  ];
+  const s=document.getElementById('sects');
+  s.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e[0]}</button>`).join('');
+  s.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const e=eps[b.dataset.i];document.getElementById('psec').textContent=e[0];document.getElementById('pq').textContent=e[1];});
+  document.getElementById('wave').innerHTML=Array.from({length:44},(_,i)=>`<i class="${i<9?'on':''}" style="height:${22+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45)))}%"></i>`).join('');
+}
+</script>
+</body>
+</html>
