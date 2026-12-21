@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Peak Performance Review | VBBSC</title>
-<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, glass sector tags over the hero video, an iceberg problem section with photo cards, a solution section with offer box and four outcome pillars, a timeline accordion of the day and FAQ, with warehouse and workshop photography, an iceberg graphic, a video preview, a playable podcast highlight and a booking form popup. A consultancy service website or workshop sales page mock-up.">
+<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, glass sector tags over the hero video, an iceberg problem section with photo cards, a solution section with offer box and four outcome pillars, a timeline accordion of the day and FAQ, with warehouse and workshop photography, an iceberg graphic, a YouTube video in the hero, a playable podcast highlight and a booking form popup. A consultancy service website or workshop sales page mock-up.">
 <meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -88,10 +88,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .vplay i::after{content:"";border-left:16px solid var(--c);border-block:10px solid transparent;margin-left:5px}
 .vplay b{display:block;font-size:16px}.vplay small{font-size:13px;color:#e0d8f0}
 .vtag{position:absolute;right:14px;top:14px;z-index:3;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--p);border:1.5px dashed var(--p);border-radius:6px;padding:2px 9px}
-.vmsg{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(29,18,53,.88);color:#fff;padding:20px}
-.vmsg[hidden]{display:none}
-.vmsg b{font-size:22px}.vmsg span{color:#d6cdea}
-.vmsg button{margin-top:8px;font:700 14px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--l);background:transparent;color:#fff;cursor:pointer}
+.vframe{position:absolute;inset:0;z-index:4;background:#000}
+.vframe iframe{width:100%;height:100%;border:0;display:block}
+.vx{position:absolute;right:12px;top:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(23,21,27,.7);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.vx:hover{background:var(--p)}
+.showcase.playing .photo{aspect-ratio:16/9}
+.showcase.playing .vplay,.showcase.playing .sectors{display:none}
 
 /* iceberg graphic */
 .berg{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 8px;display:flex;flex-direction:column;height:100%}
@@ -320,8 +322,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
     </div>
     <div class="showcase rv">
       <div class="photo" style="--img:url(media/hero-warehouse.jpg)" role="img" aria-label="Busy distribution centre during peak, with crates on conveyors and racking"></div>
-      <button class="vplay" type="button" id="vplay" aria-describedby="vmsg"><i aria-hidden="true"></i><span><b>Watch</b><small>2 min overview</small></span></button>
-      <div class="vmsg" id="vmsg" role="status" hidden><b>Video coming soon</b><span>A short film of a real review day will go here.</span><button type="button" id="vclose">Close</button></div>
+      <button class="vplay" type="button" id="vplay" data-yt="3yRl95pnfv0"><i aria-hidden="true"></i><span><b>Watch</b><small>2 min overview</small></span></button>
       <ul class="sectors" aria-label="Built for logistics operations in"><li>Freight forwarding</li><li>Contract logistics</li><li>Parcel networks</li><li>Out-of-home delivery</li><li>E-commerce fulfilment</li></ul>
     </div>
   </div>
@@ -548,9 +549,14 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   const tl=document.querySelectorAll('.tl details');
   tl.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)tl.forEach(o=>{if(o!==d)o.open=false})}));
   // Video (coming soon)
-  const vm=document.getElementById('vmsg');
-  document.getElementById('vplay').addEventListener('click',()=>{vm.hidden=false;document.getElementById('vclose').focus()});
-  document.getElementById('vclose').addEventListener('click',()=>{vm.hidden=true;document.getElementById('vplay').focus()});
+  // Hero video: nothing loads from YouTube until the visitor presses Watch (privacy-enhanced embed)
+  const vp=document.getElementById('vplay'),sc=vp.closest('.showcase');
+  vp.addEventListener('click',()=>{
+    const f=document.createElement('div');f.className='vframe';
+    f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vp.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Post-Peak Performance Review: 2 min overview" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="vx" type="button" aria-label="Close video">×</button>`;
+    sc.classList.add('playing');sc.appendChild(f);f.querySelector('iframe').focus();
+    f.querySelector('.vx').addEventListener('click',()=>{f.remove();sc.classList.remove('playing');vp.focus()});
+  });
 
   // Podcast highlight player: only freight forwarding has audio so far
   const eps=[
