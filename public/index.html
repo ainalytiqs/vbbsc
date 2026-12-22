@@ -553,7 +553,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   const vp=document.getElementById('vplay'),sc=vp.closest('.showcase');
   vp.addEventListener('click',()=>{
     const f=document.createElement('div');f.className='vframe';
-    f.innerHTML='<video src="media/peak-review-overview.mp4" poster="media/peak-review-overview-poster.jpg" controls playsinline preload="auto" aria-label="Post-Peak Performance Review: 1 min overview"></video><button class="vx" type="button" aria-label="Close video">×</button>';
+    f.innerHTML='<video src="media/peak-review-overview-v2.mp4" poster="media/peak-review-overview-v2-poster.jpg" controls playsinline preload="auto" aria-label="Post-Peak Performance Review: 1 min overview"></video><button class="vx" type="button" aria-label="Close video">×</button>';
     sc.classList.add('playing');sc.appendChild(f);
     const v=f.querySelector('video');v.play().catch(()=>{});v.focus({preventScroll:true});
     sc.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
