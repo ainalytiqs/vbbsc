@@ -119,7 +119,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .grid4 .cim{flex:1;min-height:250px;margin:0;display:flex;align-items:flex-end;padding:clamp(20px,2.2vw,28px);background:linear-gradient(180deg,rgba(29,18,53,0) 15%,rgba(29,18,53,.55) 50%,rgba(29,18,53,.94)),var(--img) center/cover,var(--pd)}
 .grid4 blockquote{margin:0;padding-left:14px;border-left:3px solid var(--l);color:#fff;font-style:italic;font-weight:500;font-size:clamp(15.5px,1.3vw,17px);line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .grid4 .card h3{padding:18px clamp(20px,2.2vw,28px) 20px;font-size:clamp(18px,1.5vw,21px)}
-.grid4 .quote{grid-column:3;grid-row:1/3;justify-content:flex-end;padding:clamp(24px,2.6vw,34px);color:#fff;border-color:var(--p);background:linear-gradient(180deg,rgba(67,39,124,.5) 0%,rgba(67,39,124,.78) 45%,rgba(47,27,88,.97)),var(--img) center/cover,var(--p)}
+.grid4 .quote{grid-column:1;grid-row:1/3;justify-content:flex-end;padding:clamp(24px,2.6vw,34px);color:#fff;border-color:var(--p);background:linear-gradient(180deg,rgba(67,39,124,.5) 0%,rgba(67,39,124,.78) 45%,rgba(47,27,88,.97)),var(--img) center/cover,var(--p)}
 .quote .qm{font-size:80px;line-height:.6;font-weight:800;color:var(--l);margin-bottom:22px}
 .quote p{color:#efe9fa;font-size:17.5px;font-style:italic;margin:18px 0 0;padding-left:14px;border-left:3px solid var(--l)}
 .grid4 .quote h3{padding:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15}
@@ -178,33 +178,19 @@ details .body{padding:0 20px 20px;color:var(--mut);font-size:15.5px}
 @media(max-width:900px){.day{grid-template-columns:1fr}.day .intro{position:static}}
 @media(max-width:600px){.tl::before{left:37px}.tl .tm{width:48px;height:48px;font-size:11px}.tl .body{padding-left:18px}}
 
-.center-cta{text-align:center;margin-top:clamp(32px,4vw,48px)}
-/* about us */
-.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:clamp(40px,5vw,56px);align-items:stretch}
-.person{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.person .pic{aspect-ratio:3/4;background:url(media/jan-van-breen.webp) center bottom/contain no-repeat,radial-gradient(320px 260px at 50% 35%,rgba(188,168,232,.55),transparent 70%),radial-gradient(400px 300px at 100% 100%,rgba(188,168,232,.3),transparent 60%),var(--p)}
-.person .in{padding:22px 24px 26px}
+/* Jan's card (day section) */
+.person{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;color:#fff}
+.person .pic{aspect-ratio:1/1;background:url(media/jan-van-breen.webp) center bottom/contain no-repeat,radial-gradient(280px 240px at 50% 40%,rgba(188,168,232,.5),transparent 70%),var(--p)}
+.person .in{padding:22px 24px 24px}
 .person .nm{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.person h3{color:#fff}
 .li{flex:none;width:40px;height:40px;border-radius:10px;background:#0a66c2;display:grid;place-items:center;transition:transform .2s,background .2s}
 .li:hover{background:#004182;transform:translateY(-1px)}
-.person .role{color:var(--p);font-weight:700;font-size:14.5px;margin:4px 0 14px}
-.person p{color:var(--mut);font-size:15.5px;font-style:italic;margin:0}
+.person .role{color:var(--l);font-weight:700;font-size:14.5px;margin:4px 0 14px}
+.person p{color:#d6cdea;font-size:15.5px;font-style:italic;margin:0}
 .person p+p{margin-top:8px}
-.bcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);border:6px solid var(--p);border-radius:var(--r);overflow:hidden;background:#fff}
-.bcard .mk{background:radial-gradient(360px 300px at 100% 100%,rgba(188,168,232,.3),transparent 60%),var(--p);display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
-.bcard .mk img{width:100%;max-width:240px;height:auto}
-.bcard .tx{padding:clamp(26px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3vw,34px)}
-.bcard .wm{margin:0;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.1;font-size:clamp(22px,2.4vw,34px)}
-.bcard .wm span{white-space:nowrap}
-.bcard .wm span{display:block}
-.bcard ul{list-style:none;margin:0;padding:22px 0 0;border-top:2px solid var(--lv2);display:grid;gap:12px}
-.bcard li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px}
-.bcard li i{flex:none;width:34px;height:34px;border-radius:9px;background:var(--lv);display:grid;place-items:center}
-.bcard li a{text-decoration:none;color:var(--ink)}
-.bcard li a:hover{color:var(--p);text-decoration:underline}
-.bcard li small{display:block;font-weight:500;color:var(--mut);font-size:13.5px}
-@media(max-width:900px){.team{grid-template-columns:1fr}.person .pic{aspect-ratio:4/4;background-size:auto 100%,auto,auto,auto}}
-@media(max-width:560px){.bcard{grid-template-columns:1fr}.bcard .mk{padding:28px}.bcard .mk img{max-width:120px}}
+.day .intro .person{margin-bottom:0}
+.day .eyebrow{margin-bottom:18px}
 
 /* offer */
 .offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1060px;margin:clamp(40px,5vw,56px) auto 0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(29,18,53,.5)}
@@ -227,7 +213,7 @@ details .body{padding:0 20px 20px;color:var(--mut);font-size:15.5px}
 /* listen */
 .listen{padding-block:clamp(56px,7vw,88px)}
 .listen .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
-.sects{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.sects{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
 .sects button{font:700 14px Manrope,sans-serif;min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e0d8f0;cursor:pointer}
 .sects button[aria-pressed=true]{background:var(--l);color:var(--c);border-color:var(--l)}
 .player{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(22px,2.8vw,32px)}
@@ -319,7 +305,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="VBBSC home"><img src="/media/logo.svg" width="36" height="36" alt=""><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
-  <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#about">About us</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn lt" href="#contact">Book a conversation</a>
 </div></nav>
 
@@ -377,11 +363,11 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 </div>
 <div class="wrap">
   <div class="grid4">
+    <article class="card quote rv" style="--img:url(media/problem-quote.jpg)"><div class="qm" aria-hidden="true">“</div><h3>A successful peak doesn't necessarily mean your operation worked well.</h3><p>It might mean your people worked exceptionally hard to compensate for a system that didn't.</p></article>
     <article class="card rv"><figure class="cim" style="--img:url(media/problem-overtime.jpg)"><blockquote>Your team brought in extra agency workers, approved overtime and manually corrected processes to keep deliveries moving.</blockquote></figure><h3>Service Performance</h3></article>
     <article class="card rv"><figure class="cim" style="--img:url(media/problem-workarounds.jpg)"><blockquote>Experienced staff find workarounds to keep things moving, and those workarounds hide problems until next peak.</blockquote></figure><h3>Operational Resilience</h3></article>
     <article class="card rv"><figure class="cim" style="--img:url(media/problem-rootcause.jpg)"><blockquote>Operations blames planning. Planning blames demand forecasting. The carrier blames capacity. The actual dependency between them remains unresolved.</blockquote></figure><h3>Root Cause</h3></article>
     <article class="card rv"><figure class="cim" style="--img:url(media/problem-repeating.jpg)"><blockquote>Lessons from previous years are scattered across reports, departments and people's memories instead of becoming shared operational improvements.</blockquote></figure><h3>Repeating Problems</h3></article>
-    <article class="card quote rv" style="--img:url(media/problem-quote.jpg)"><div class="qm" aria-hidden="true">“</div><h3>A successful peak doesn't necessarily mean your operation worked well.</h3><p>It might mean your people worked exceptionally hard to compensate for a system that didn't.</p></article>
   </div>
 </div></section>
 
@@ -422,29 +408,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 <!-- THE DAY -->
 <section class="dark" id="how"><div class="wrap day">
   <div class="intro rv">
-    <span class="eyebrow">How the day works</span>
-    <h2>What could your next peak look like if you understood what went wrong this time?</h2>
-    <p>Led by Jan van Breen and independent operations specialists, the review brings 8–10 people who planned, managed and ran peak into one room, chosen for what they know, not their seniority.</p>
-    <div class="method"><span><b>Systems Thinking</b></span><span><b>LEGO® Serious Play®</b>modelling</span><span><b>Independent</b>, blame-free facilitation</span></div>
-    <a class="btn lt" href="#contact">Reserve Your Place in the Workshop <span>→</span></a>
-  </div>
-  <div class="tl rv">
-    <details name="day" open><summary><span class="tm">08:30</span><div><small>Opening</small><h3>Executive sponsor opening</h3></div></summary><div class="body"><ul><li>Why this review matters to the business</li><li>Ground rules: independent, open and blame-free</li></ul></div></details>
-    <details name="day"><summary><span class="tm">09:00</span><div><small>01 Understand · Morning</small><h3>Reconstruct peak and identify pressure points</h3></div></summary><div class="body"><ul><li>Build the real timeline of peak, team by team</li><li>Mark the pressure points, decisions and near misses</li><li>Capture what went better than planned</li></ul></div></details>
-    <details name="day"><summary><span class="tm">11:00</span><div><small>02 Explore · Midday</small><h3>Explore dependencies and workarounds</h3></div></summary><div class="body"><ul><li>Model the operation with LEGO® Serious Play®</li><li>Use Systems Thinking to connect causes across teams</li><li>Make informal workarounds visible</li></ul></div></details>
-    <details name="day"><summary><span class="tm">13:45</span><div><small>03 Improve · Afternoon</small><h3>Agree improvement priorities</h3></div></summary><div class="body"><ul><li>Prioritise the improvements with the most impact</li><li>Define guiding principles for next peak</li><li>Decide what to keep and repeat</li></ul></div></details>
-    <details name="day"><summary><span class="tm">16:30</span><div><small>Close</small><h3>Executive report-out</h3></div></summary><div class="body"><div class="chips"><div><b>3–5</b><span>Prioritised improvements<small>Agreed with your team and presented to the executive sponsor</small></span></div><div><b>5–7</b><span>Guiding principles<small>To guide decisions when pressure returns next peak</small></span></div><div><b>1</b><span>Written set of recommendations<small>Written summary follows after the day</small></span></div></div></div></details>
-  </div>
-</div></section>
-
-<!-- ABOUT US -->
-<section id="about"><div class="wrap">
-  <div class="intro center rv">
-    <span class="eyebrow">About us</span>
-    <h2>Operational experience. An independent perspective.</h2>
-  </div>
-  <div class="team">
-    <article class="person rv">
+    <article class="person">
       <div class="pic" role="img" aria-label="Portrait of Jan van Breen"></div>
       <div class="in">
         <div class="nm"><h3>Jan van Breen</h3><a class="li" href="https://www.linkedin.com/in/jan-van-breen/" target="_blank" rel="noopener" aria-label="Jan van Breen on LinkedIn (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
@@ -453,28 +417,26 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
         <p>We guide the conversation; your people supply the answers.</p>
       </div>
     </article>
-    <article class="bcard rv" aria-label="VBBSC business card">
-      <div class="mk"><img src="/media/logo.svg" width="240" height="240" alt=""></div>
-      <div class="tx">
-        <p class="wm"><span>Van Breen</span><span>Business Support</span><span>&amp; Consulting</span></p>
-        <ul>
-          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><a href="mailto:jan.van.breen@vbbsc.eu">jan.van.breen@vbbsc.eu</a></span></li>
-          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></i><span><small>Website</small><a href="/">vbbsc.eu</a></span></li>
-          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></i><span><small>LinkedIn</small><a href="https://www.linkedin.com/in/jan-van-breen/" target="_blank" rel="noopener">linkedin.com/in/jan-van-breen</a></span></li>
-        </ul>
-      </div>
-    </article>
+    <a class="btn lt" href="#contact">Book a call <span>→</span></a>
   </div>
-  <div class="center-cta rv"><a class="btn" href="#contact">Book a call <span>→</span></a></div>
+  <div class="rv">
+    <span class="eyebrow">How the day works</span>
+    <div class="tl">
+      <details name="day" open><summary><span class="tm">08:30</span><div><small>Opening</small><h3>Executive sponsor opening</h3></div></summary><div class="body"><ul><li>Why this review matters to the business</li><li>Ground rules: independent, open and blame-free</li></ul></div></details>
+      <details name="day"><summary><span class="tm">09:00</span><div><small>01 Understand · Morning</small><h3>Reconstruct peak and identify pressure points</h3></div></summary><div class="body"><ul><li>Build the real timeline of peak, team by team</li><li>Mark the pressure points, decisions and near misses</li><li>Capture what went better than planned</li></ul></div></details>
+      <details name="day"><summary><span class="tm">11:00</span><div><small>02 Explore · Midday</small><h3>Explore dependencies and workarounds</h3></div></summary><div class="body"><ul><li>Model the operation with LEGO® Serious Play®</li><li>Use Systems Thinking to connect causes across teams</li><li>Make informal workarounds visible</li></ul></div></details>
+      <details name="day"><summary><span class="tm">13:45</span><div><small>03 Improve · Afternoon</small><h3>Agree improvement priorities</h3></div></summary><div class="body"><ul><li>Prioritise the improvements with the most impact</li><li>Define guiding principles for next peak</li><li>Decide what to keep and repeat</li></ul></div></details>
+      <details name="day"><summary><span class="tm">16:30</span><div><small>Close</small><h3>Executive report-out</h3></div></summary><div class="body"><div class="chips"><div><b>3–5</b><span>Prioritised improvements<small>Agreed with your team and presented to the executive sponsor</small></span></div><div><b>5–7</b><span>Guiding principles<small>To guide decisions when pressure returns next peak</small></span></div><div><b>1</b><span>Written set of recommendations<small>Written summary follows after the day</small></span></div></div></div></details>
+    </div>
+  </div>
 </div></section>
 
 <!-- LISTEN -->
 <section class="dark listen" id="podcast"><div class="wrap">
   <div class="rv">
     <span class="eyebrow">Listen</span>
-    <h2 style="font-size:clamp(28px,3vw,40px)">Why your next peak should start with what you learned from the last.</h2>
-    <p class="mut" style="margin-top:16px">Our podcast explores why peak problems repeat in your sector, and what the numbers leave out. Choose yours:</p>
-    <div class="sects" role="group" aria-label="Choose your sector" id="sects"></div>
+    <h2 style="font-size:clamp(28px,3vw,40px)">What could your next peak look like if you understood what went wrong this time?</h2>
+    <p class="mut" style="margin-top:16px">Our podcast explores why peak problems repeat in your sector, and what the numbers leave out.</p>
   </div>
   <div class="player rv">
     <div class="pod-top">
@@ -488,6 +450,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
     <div class="ptime"><span id="pcur">0:00</span><span id="pinfo">Highlight · 0:49 of a 6-min episode</span></div>
     <blockquote id="pquote">“Maybe an API is down and your night-shift customs clerk has been manually re-keying data, forty minutes per shipment. It wasn't simply a carrier failure at all.”</blockquote>
     <audio id="aud" preload="metadata" src="media/podcast-freight-highlight.mp3"></audio>
+    <div class="sects" role="group" aria-label="Choose your sector" id="sects"></div>
   </div>
 </div></section>
 
