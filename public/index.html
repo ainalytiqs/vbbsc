@@ -178,21 +178,33 @@ details .body{padding:0 20px 20px;color:var(--mut);font-size:15.5px}
 @media(max-width:900px){.day{grid-template-columns:1fr}.day .intro{position:static}}
 @media(max-width:600px){.tl::before{left:37px}.tl .tm{width:48px;height:48px;font-size:11px}.tl .body{padding-left:18px}}
 
-/* facilitators */
-.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(40px,5vw,56px)}
+.center-cta{text-align:center;margin-top:clamp(32px,4vw,48px)}
+/* about us */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:clamp(40px,5vw,56px);align-items:stretch}
 .person{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.person .mono{aspect-ratio:16/7;display:grid;place-items:center;background:radial-gradient(300px 160px at 100% 100%,rgba(188,168,232,.35),transparent 60%),var(--pdd)}
-.person .mono b{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--l)}
-.person .photo{aspect-ratio:4/3.4;background:repeating-linear-gradient(135deg,#e6dff1 0 14px,#ede8f5 14px 28px)}
-.person .photo .ph{top:auto;bottom:12px}
+.person .pic{aspect-ratio:3/4;background:url(media/jan-van-breen.webp) center bottom/contain no-repeat,radial-gradient(320px 260px at 50% 35%,rgba(188,168,232,.55),transparent 70%),radial-gradient(400px 300px at 100% 100%,rgba(188,168,232,.3),transparent 60%),var(--p)}
 .person .in{padding:22px 24px 26px}
-.person .role{color:var(--p);font-weight:700;font-size:14px;margin:6px 0 12px}
-.person p{color:var(--mut);font-size:15px;margin:0}
-.person.lead{grid-row:span 1}
-.approach{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--p);color:#fff;border-radius:var(--r);padding:22px 26px}
-.approach b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--l)}
-.approach p{margin:0;color:#e6def7}
-@media(max-width:900px){.team{grid-template-columns:1fr}.person .photo{aspect-ratio:16/9}.approach{grid-template-columns:1fr;gap:6px}}
+.person .nm{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.li{flex:none;width:40px;height:40px;border-radius:10px;background:#0a66c2;display:grid;place-items:center;transition:transform .2s,background .2s}
+.li:hover{background:#004182;transform:translateY(-1px)}
+.person .role{color:var(--p);font-weight:700;font-size:14.5px;margin:4px 0 14px}
+.person p{color:var(--mut);font-size:15.5px;font-style:italic;margin:0}
+.person p+p{margin-top:8px}
+.bcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);border:6px solid var(--p);border-radius:var(--r);overflow:hidden;background:#fff}
+.bcard .mk{background:radial-gradient(360px 300px at 100% 100%,rgba(188,168,232,.3),transparent 60%),var(--p);display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
+.bcard .mk img{width:100%;max-width:240px;height:auto}
+.bcard .tx{padding:clamp(26px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3vw,34px)}
+.bcard .wm{margin:0;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.1;font-size:clamp(22px,2.4vw,34px)}
+.bcard .wm span{white-space:nowrap}
+.bcard .wm span{display:block}
+.bcard ul{list-style:none;margin:0;padding:22px 0 0;border-top:2px solid var(--lv2);display:grid;gap:12px}
+.bcard li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px}
+.bcard li i{flex:none;width:34px;height:34px;border-radius:9px;background:var(--lv);display:grid;place-items:center}
+.bcard li a{text-decoration:none;color:var(--ink)}
+.bcard li a:hover{color:var(--p);text-decoration:underline}
+.bcard li small{display:block;font-weight:500;color:var(--mut);font-size:13.5px}
+@media(max-width:900px){.team{grid-template-columns:1fr}.person .pic{aspect-ratio:4/4;background-size:auto 100%,auto,auto,auto}}
+@media(max-width:560px){.bcard{grid-template-columns:1fr}.bcard .mk{padding:28px}.bcard .mk img{max-width:120px}}
 
 /* offer */
 .offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1060px;margin:clamp(40px,5vw,56px) auto 0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(29,18,53,.5)}
@@ -307,7 +319,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="VBBSC home"><img src="/media/logo.svg" width="36" height="36" alt=""><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
-  <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#facilitators">Facilitators</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#about">About us</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn lt" href="#contact">Book a conversation</a>
 </div></nav>
 
@@ -425,18 +437,35 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   </div>
 </div></section>
 
-<!-- FACILITATORS -->
-<section id="facilitators"><div class="wrap">
+<!-- ABOUT US -->
+<section id="about"><div class="wrap">
   <div class="intro center rv">
-    <span class="eyebrow">Your facilitators</span>
+    <span class="eyebrow">About us</span>
     <h2>Operational experience. An independent perspective.</h2>
   </div>
   <div class="team">
-    <article class="person rv"><div class="mono" aria-hidden="true"><b>JvB</b></div><div class="in"><h3>Jan van Breen</h3><div class="role">Founder, VBBSC · Lead facilitator</div><p>Jan leads every Post-Peak Performance Review, from preparation with your team to the executive report-out.</p></div></article>
-    <article class="person rv"><div class="mono" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#bca8e8" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div><div class="in"><h3>Systems Thinking specialist</h3><div class="role">Independent specialist</div><p>Helps your team see how decisions, teams and systems connect, so root causes surface rather than symptoms.</p></div></article>
-    <article class="person rv"><div class="mono" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#bca8e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><div class="in"><h3>Logistics operations specialist</h3><div class="role">Independent specialist</div><p>Brings hands-on operational experience to test which improvements are practical on the floor.</p></div></article>
+    <article class="person rv">
+      <div class="pic" role="img" aria-label="Portrait of Jan van Breen"></div>
+      <div class="in">
+        <div class="nm"><h3>Jan van Breen</h3><a class="li" href="https://www.linkedin.com/in/jan-van-breen/" target="_blank" rel="noopener" aria-label="Jan van Breen on LinkedIn (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
+        <div class="role">Executive Transformation Consultant</div>
+        <p>I lead every Post-Peak Performance Review, from preparation with your team to the executive report-out.</p>
+        <p>We guide the conversation; your people supply the answers.</p>
+      </div>
+    </article>
+    <article class="bcard rv" aria-label="VBBSC business card">
+      <div class="mk"><img src="/media/logo.svg" width="240" height="240" alt=""></div>
+      <div class="tx">
+        <p class="wm"><span>Van Breen</span><span>Business Support</span><span>&amp; Consulting</span></p>
+        <ul>
+          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><a href="mailto:jan.van.breen@vbbsc.eu">jan.van.breen@vbbsc.eu</a></span></li>
+          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></i><span><small>Website</small><a href="/">vbbsc.eu</a></span></li>
+          <li><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#43277c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></i><span><small>LinkedIn</small><a href="https://www.linkedin.com/in/jan-van-breen/" target="_blank" rel="noopener">linkedin.com/in/jan-van-breen</a></span></li>
+        </ul>
+      </div>
+    </article>
   </div>
-  <div class="approach rv"><b>Our approach</b><p>Independent, structured and blame-free. We guide the conversation; your people supply the answers.</p></div>
+  <div class="center-cta rv"><a class="btn" href="#contact">Book a call <span>→</span></a></div>
 </div></section>
 
 <!-- LISTEN -->
