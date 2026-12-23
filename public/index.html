@@ -306,7 +306,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="VBBSC home"><img src="/media/logo.svg" width="36" height="36" alt=""><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
   <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn lt" href="#contact">Book a conversation</a>
+  <a class="btn lt" href="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Book a call</a>
 </div></nav>
 
 <main>
@@ -616,7 +616,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
     try{
       const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}location.href='/thank-you';return}
+      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}location.href='https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/?ismsaljsauthenabled';return}
       else if(j.errors){Object.entries(j.errors).forEach(([k,t])=>setErr(k,t))}
       else{msg.textContent=j.error||'Something went wrong. Please try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
     }catch{msg.textContent='Could not send. Check your connection and try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
