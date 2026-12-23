@@ -80,10 +80,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .showcase{position:relative;max-width:1060px;margin:clamp(48px,6vw,72px) auto 0;border-radius:18px 18px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -30px 80px -30px rgba(188,168,232,.45)}
 .photo{position:relative;background:var(--img,none) center/cover no-repeat,linear-gradient(135deg,#3a2470,#1d1235 55%,#5b3d9c);}
 .photo .ph{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:var(--p);opacity:1;border-color:var(--p);z-index:2}
-.showcase .photo{aspect-ratio:16/8}
-.showcase .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,18,53,.15),rgba(29,18,53,.55))}
-@media(max-width:760px){.showcase .photo{aspect-ratio:4/5}}
-.vplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:14px;background:rgba(23,21,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 22px 8px 8px;font:inherit;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
+.showcase .photo{aspect-ratio:16/9}
+.showcase .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,18,53,0) 60%,rgba(29,18,53,.6))}
+
+.vplay{position:absolute;left:79%;top:22%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:14px;background:rgba(23,21,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 22px 8px 8px;font:inherit;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
 .vplay:hover{background:rgba(67,39,124,.8);transform:translate(-50%,-50%) scale(1.03)}
 .vplay i{width:56px;height:56px;border-radius:50%;background:var(--l);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(188,168,232,.25)}
 .vplay i::after{content:"";border-left:16px solid var(--c);border-block:10px solid transparent;margin-left:5px}
@@ -106,7 +106,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .sectors{position:absolute;left:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,28px);z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;text-align:left}
 .sectors li{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(14px,1.3vw,17px);line-height:1.2;color:#fff}
 .sectors li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--l);box-shadow:0 0 0 4px rgba(188,168,232,.25)}
-@media(max-width:760px){.sectors{grid-template-columns:1fr 1fr}.sectors li:last-child{grid-column:1/-1}.sectors li{padding:10px 12px}}
+@media(max-width:760px){
+  .sectors{position:static;grid-template-columns:1fr 1fr;padding:10px;background:var(--pdd)}
+  .sectors li:last-child{grid-column:1/-1}.sectors li{padding:10px 12px}
+  .vplay{left:auto;bottom:auto;right:10px;top:calc((100vw - 2*max(5vw,20px))*.5625 - 60px);transform:none;padding:5px 14px 5px 5px;gap:10px}
+  .vplay:hover{transform:scale(1.03)}
+  .vplay i{width:40px;height:40px;box-shadow:0 0 0 5px rgba(188,168,232,.25)}
+  .vplay i::after{border-left-width:12px;border-block-width:8px;margin-left:4px}
+  .vplay b{font-size:14px}.vplay small{font-size:11.5px}
+}
 
 /* problem */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:stretch}
@@ -320,7 +328,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
       <div class="cta-row"><a class="btn lt" href="#contact">Improve your next peak <span>→</span></a><a class="btn ghost" href="#how">See how the day works</a></div>
     </div>
     <div class="showcase rv">
-      <div class="photo" style="--img:url(media/hero-warehouse.jpg)" role="img" aria-label="Busy distribution centre during peak, with crates on conveyors and racking"></div>
+      <div class="photo" style="--img:url(media/hero-video-cover.jpg)" role="img" aria-label="Make your next peak even better than your last: a chart where this year's peak rises above last peak"></div>
       <button class="vplay" type="button" id="vplay"><i aria-hidden="true"></i><span><b>Watch</b><small>1 min overview</small></span></button>
       <ul class="sectors" aria-label="Built for logistics operations in"><li>Freight forwarding</li><li>Contract logistics</li><li>Parcel networks</li><li>Out-of-home delivery</li><li>E-commerce fulfilment</li></ul>
     </div>
@@ -546,7 +554,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   const vp=document.getElementById('vplay'),sc=vp.closest('.showcase');
   vp.addEventListener('click',()=>{
     const f=document.createElement('div');f.className='vframe';
-    f.innerHTML='<video src="media/peak-review-overview-v2.mp4" poster="media/peak-review-overview-v2-poster.jpg" controls playsinline preload="auto" aria-label="Post-Peak Performance Review: 1 min overview"></video><button class="vx" type="button" aria-label="Close video">×</button>';
+    f.innerHTML='<video src="media/peak-review-overview-v2.mp4" poster="media/hero-video-cover.jpg" controls playsinline preload="auto" aria-label="Post-Peak Performance Review: 1 min overview"></video><button class="vx" type="button" aria-label="Close video">×</button>';
     sc.classList.add('playing');sc.appendChild(f);
     const v=f.querySelector('video');v.play().catch(()=>{});v.focus({preventScroll:true});
     sc.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
