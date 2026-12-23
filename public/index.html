@@ -555,31 +555,33 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
     v.addEventListener('ended',close);
   });
 
-  // Podcast highlight player: only freight forwarding has audio so far
+  // Podcast highlight player: one highlight clip per sector (d = clip seconds, m = full episode minutes)
   const eps=[
-    {s:'Freight forwarding',q:'Your shipment missed its cut-off. But was the carrier really the problem?',a:true},
-    {s:'Contract logistics',q:'You hit your service targets. So why did you lose money on the contract?'},
-    {s:'Parcel networks',q:'Your dashboards show the failures. Do they show what kept your network running?'},
-    {s:'Out-of-home delivery',q:'Your lockers are full. But your parcels still need somewhere to go.'},
-    {s:'E-commerce',q:'Your website delivered the orders. Could your fulfilment keep its promises?'}
+    {s:'Freight forwarding',q:'Your shipment missed its cut-off. But was the carrier really the problem?',a:'media/podcast-freight-highlight.mp3',d:49,m:6,x:"Maybe an API is down and your night-shift customs clerk has been manually re-keying data, forty minutes per shipment. It wasn't simply a carrier failure at all."},
+    {s:'Contract logistics',q:'You hit your service targets. So why did you lose money on the contract?',a:'media/podcast-contract-highlight.mp3',d:70,m:5,x:'Because even a supposedly successful peak where you hit all your service targets, it often hides completely compromised contract profitability.'},
+    {s:'Parcel networks',q:'Your dashboards show the failures. Do they show what kept your network running?',a:'media/podcast-parcel-highlight.mp3',d:70,m:5,x:'But they do not show the routing deviations or the heroic off the cuff decisions it took to get it there and standard internal reviews often miss that operational reality.'},
+    {s:'Out-of-home delivery',q:'Your lockers are full. But your parcels still need somewhere to go.',a:'media/podcast-ooh-highlight.mp3',d:64,m:5,x:'Whether it was highly successful or presented some real challenges, we absolutely have to capture that operational knowledge whilst it is still fresh.'},
+    {s:'E-commerce',q:'Your website delivered the orders. Could your fulfilment keep its promises?',a:'media/podcast-ecommerce-highlight.mp3',d:47,m:5,x:'And because those midnight duct tape fixes never show up in your spreadsheets, you really cannot just review performance metrics.'}
   ];
   const $=i=>document.getElementById(i),aud=$('aud'),pb=$('pbtn'),wv=$('wave'),N=44;
   const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   wv.innerHTML=Array.from({length:N},(_,i)=>`<i style="height:${22+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45)))}%"></i>`).join('');
   const bars=wv.querySelectorAll('i');
-  const draw=()=>{const d=aud.duration||49,f=aud.currentTime/d;bars.forEach((b,i)=>b.classList.toggle('on',i<f*N));$('pcur').textContent=fmt(aud.currentTime);wv.setAttribute('aria-valuenow',Math.round(aud.currentTime))};
+  const draw=()=>{const d=(aud.duration||eps[cur].d),f=aud.currentTime/d;bars.forEach((b,i)=>b.classList.toggle('on',i<f*N));$('pcur').textContent=fmt(aud.currentTime);wv.setAttribute('aria-valuenow',Math.round(aud.currentTime))};
   const setBtn=on=>{pb.classList.toggle('on',on);pb.setAttribute('aria-label',on?'Pause highlight':'Play highlight')};
   pb.addEventListener('click',()=>{if(aud.paused){aud.play().then(()=>setBtn(true)).catch(()=>{$('pinfo').textContent='Playback was blocked by the browser'})}else{aud.pause();setBtn(false)}});
   aud.addEventListener('timeupdate',draw);
   aud.addEventListener('ended',()=>{setBtn(false);aud.currentTime=0;draw()});
-  const seek=f=>{if(!eps[cur].a)return;aud.currentTime=Math.max(0,Math.min(1,f))*(aud.duration||49);draw()};
+  const seek=f=>{if(!eps[cur].a)return;aud.currentTime=Math.max(0,Math.min(1,f))*((aud.duration||eps[cur].d));draw()};
   wv.addEventListener('click',e=>{const r=wv.getBoundingClientRect();seek((e.clientX-r.left)/r.width)});
-  wv.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();seek((aud.currentTime+(e.key=='ArrowRight'?5:-5))/(aud.duration||49))}});
+  wv.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();seek((aud.currentTime+(e.key=='ArrowRight'?5:-5))/((aud.duration||eps[cur].d)))}});
   let cur=0;
   const sel=i=>{cur=i;const e=eps[i];aud.pause();setBtn(false);
     $('psec').textContent=e.s;$('pq').textContent=e.q;pb.disabled=!e.a;
-    $('pinfo').textContent=e.a?'Highlight · 0:49 of a 6-min episode':'Episode coming soon';
-    $('pquote').classList.toggle('off',!e.a);$('pquote').hidden=!e.a;
+    if(aud.getAttribute('src')!==e.a){aud.src=e.a;aud.load()}
+    wv.setAttribute('aria-valuemax',e.d);
+    $('pinfo').textContent=e.a?`Highlight · ${fmt(e.d)} of a ${e.m}-min episode`:'Episode coming soon';
+    $('pquote').textContent=e.a?`“${e.x}”`:'';$('pquote').classList.toggle('off',!e.a);$('pquote').hidden=!e.a;draw();
     s2.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};
   const s2=$('sects');
   s2.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e.s}</button>`).join('');
