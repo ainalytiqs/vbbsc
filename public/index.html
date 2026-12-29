@@ -5,7 +5,7 @@
 <link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Peak Performance Review | VBBSC</title>
-<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, glass sector tags over the hero video, an iceberg problem section with photo cards, a solution section with offer box and four outcome pillars, a timeline accordion of the day and FAQ, with warehouse and workshop photography, an iceberg graphic, an overview video in the hero, a playable podcast highlight and a booking form popup. A consultancy service website or workshop sales page mock-up.">
+<meta name="claude:search" content="Landing page for a one-day facilitated Post-Peak Performance Review workshop for logistics and supply chain leaders. Deep purple, charcoal and lavender design with sentence-case headlines, glass sector tags over the hero video, an iceberg problem section with photo cards, a solution section with offer box and four outcome pillars, a timeline accordion of the day and FAQ, with warehouse and workshop photography, an iceberg graphic, an overview video in the hero, a playable podcast highlight and a booking calendar popup. A consultancy service website or workshop sales page mock-up.">
 <meta name="description" content="A one-day, facilitated Post-Peak Performance Review for logistics and supply chain businesses. Bring together the 8–10 people who ran peak, uncover what really happened and leave with 3–5 prioritised improvements before next peak.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -279,35 +279,14 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 .dlg-h p{margin:8px 0 0;color:#d6cdea;font-size:15px}
 .dlg-x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .dlg-x:hover{background:rgba(255,255,255,.2)}
-.dlg-b{padding:22px 28px 26px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.fgrid .full{grid-column:1/-1}
-.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-.fld label small{font-weight:500;color:var(--mut)}
-.fld input,.fld select{width:100%;min-height:46px;font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #d3cbe2;border-radius:10px;padding:0 12px}
-.fld input:focus,.fld select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(188,168,232,.5)}
-.fld [aria-invalid=true]{border-color:#b3261e}
-.fld .err{display:block;color:#b3261e;font-size:13px;font-weight:600;margin-top:4px;min-height:0}
 dialog.cal{width:min(920px,calc(100vw - 24px))}
 .cal-b{padding:0 0 12px}
 .cal-b iframe{display:block;width:100%;height:min(720px,calc(100dvh - 190px));border:0}
 .cal-b p{margin:10px 28px 0;font-size:13.5px;color:var(--mut)}
 .cal-b a{color:var(--p);font-weight:700}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:16px;cursor:pointer}
-.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--p)}
-.legal{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.5}
-.legal a{color:var(--p);font-weight:700}
-.dlg-b .btn{width:100%;margin-top:18px}
-.dlg-b .btn[disabled]{opacity:.6;cursor:wait}
-.form-msg{margin-top:12px;font-size:14px;font-weight:600;color:#b3261e}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.done{text-align:center;padding:36px 28px 34px}
-.done i{width:64px;height:64px;border-radius:50%;background:var(--lv2);color:var(--p);display:grid;place-items:center;margin:0 auto 16px;font-style:normal;font-size:28px;font-weight:800}
-.done h2{font-size:26px}
-.done p{color:var(--mut);margin:10px auto 22px;max-width:40ch}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .linkbtn:hover{color:#fff}
-@media(max-width:520px){.fgrid{grid-template-columns:1fr}.dlg-h,.dlg-b{padding-inline:20px}}
+@media(max-width:520px){.dlg-h{padding-inline:20px}.cal-b p{margin-inline:20px}.cal-b iframe{height:calc(100dvh - 240px)}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
@@ -505,25 +484,13 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
   <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>Photography: Unsplash.</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
 </div></footer>
 
-<dialog id="book-dlg" aria-labelledby="book-title">
+<dialog id="book-dlg" class="cal" aria-labelledby="book-title">
   <div class="dlg-h">
     <h2 id="book-title">Book a call with Jan van Breen</h2>
-    <p id="book-sub">Enter your name and email, then pick a time that suits you.</p>
+    <p>Pick a time that suits you and add your details.</p>
     <button class="dlg-x" type="button" data-close aria-label="Close">×</button>
   </div>
-  <form class="dlg-b" id="book-form" novalidate>
-    <div class="fgrid">
-      <div class="fld"><label for="f-first">First name</label><input id="f-first" name="firstName" autocomplete="given-name" required><span class="err" id="e-firstName"></span></div>
-      <div class="fld"><label for="f-last">Last name</label><input id="f-last" name="lastName" autocomplete="family-name" required><span class="err" id="e-lastName"></span></div>
-      <div class="fld full"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email"></span></div>
-    </div>
-    <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-    <label class="check"><input type="checkbox" id="f-mkt" name="marketing"><span>Send me occasional insights on peak performance.</span></label>
-    <p class="legal">We use cookies to improve discoverability. You can change your mind any time with "Cookie settings" at the bottom of the page. See the <a href="/privacy-policy" target="_blank">privacy policy</a>.</p>
-    <button class="btn" type="submit" id="f-submit">Choose a time <span>→</span></button>
-    <p class="form-msg" id="form-msg" role="alert" hidden></p>
-  </form>
-  <div class="cal-b" id="book-cal" hidden>
+  <div class="cal-b">
     <iframe title="Book a time with Jan van Breen" allow="clipboard-write"></iframe>
     <p>Calendar not loading? <a href="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
   </div>
@@ -594,35 +561,10 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
   s2.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sel(+b.dataset.i)});
   draw();
 
-  // Booking dialog: step 1 name + email (saved to Brevo), step 2 the booking calendar
-  const BOOK='https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/';
-  const dlg=document.getElementById('book-dlg'),form=document.getElementById('book-form'),cal=document.getElementById('book-cal'),msg=document.getElementById('form-msg'),sub=document.getElementById('f-submit'),subT=document.getElementById('book-sub');
-  const openDlg=d=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
-  const closeDlg=d=>{if(d.close)d.close();else d.removeAttribute('open')};
-  const showCal=()=>{const f=cal.querySelector('iframe');if(!f.src)f.src=BOOK;form.hidden=true;cal.hidden=false;dlg.classList.add('cal');subT.textContent='Thanks! Pick a time that suits you.'};
-  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDlg(dlg);if(form.hidden)return;setTimeout(()=>document.getElementById('f-first').focus(),50)}));
-  document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)})});
-  const setErr=(k,t)=>{const e=document.getElementById('e-'+k),f=form.elements[k];if(e)e.textContent=t||'';if(f)f.setAttribute('aria-invalid',t?'true':'false')};
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();msg.hidden=true;
-    const v=k=>form.elements[k].value.trim();
-    const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),marketing:form.elements.marketing.checked,website:v('website')};
-    const errs={};
-    if(!data.firstName)errs.firstName='Enter your first name.';
-    if(!data.lastName)errs.lastName='Enter your last name.';
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))errs.email='Enter a valid work email.';
-    ['firstName','lastName','email'].forEach(k=>setErr(k,errs[k]));
-    const first=Object.keys(errs)[0];if(first){form.elements[first].focus();return}
-    sub.disabled=true;sub.firstChild.textContent='Saving… ';
-    try{
-      const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
-      const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}showCal();return}
-      else if(j.errors){Object.entries(j.errors).forEach(([k,t])=>setErr(k,t))}
-      else{msg.textContent=j.error||'Something went wrong. Please try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
-    }catch{msg.textContent='Could not send. Check your connection and try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
-    sub.disabled=false;sub.firstChild.textContent='Choose a time ';
-  });
+  // Booking dialog: the Microsoft Bookings calendar (it loads on first open)
+  const dlg=document.getElementById('book-dlg'),cal=dlg.querySelector('iframe');
+  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!cal.src)cal.src='https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}));
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]')){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}});
 
 }
 </script>
