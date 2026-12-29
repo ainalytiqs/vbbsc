@@ -81,10 +81,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .photo{position:relative;background:var(--img,none) center/cover no-repeat,linear-gradient(135deg,#3a2470,#1d1235 55%,#5b3d9c);}
 .photo .ph{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:var(--p);opacity:1;border-color:var(--p);z-index:2}
 .showcase .photo{aspect-ratio:16/9}
+.showcase{display:grid}
+.showcase>.photo,.showcase>.vplay{grid-area:1/1}
 .showcase .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,18,53,0) 60%,rgba(29,18,53,.6))}
 
-.vplay{position:absolute;left:79%;top:22%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:14px;background:rgba(23,21,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 22px 8px 8px;font:inherit;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
-.vplay:hover{background:rgba(67,39,124,.8);transform:translate(-50%,-50%) scale(1.03)}
+.vplay{position:relative;place-self:center;z-index:3;display:flex;align-items:center;gap:14px;background:rgba(23,21,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 22px 8px 8px;font:inherit;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
+.vplay:hover{background:rgba(67,39,124,.8);transform:scale(1.03)}
 .vplay i{width:56px;height:56px;border-radius:50%;background:var(--l);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(188,168,232,.25)}
 .vplay i::after{content:"";border-left:16px solid var(--c);border-block:10px solid transparent;margin-left:5px}
 .vplay b{display:block;font-size:16px}.vplay small{font-size:13px;color:#e0d8f0}
@@ -109,8 +111,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media(max-width:760px){
   .sectors{position:static;grid-template-columns:1fr 1fr;padding:10px;background:var(--pdd)}
   .sectors li:last-child{grid-column:1/-1}.sectors li{padding:10px 12px}
-  .vplay{left:auto;bottom:auto;right:10px;top:calc((100vw - 2*max(5vw,20px))*.5625 - 60px);transform:none;padding:5px 14px 5px 5px;gap:10px}
-  .vplay:hover{transform:scale(1.03)}
+  .vplay{padding:5px 14px 5px 5px;gap:10px}
   .vplay i{width:40px;height:40px;box-shadow:0 0 0 5px rgba(188,168,232,.25)}
   .vplay i::after{border-left-width:12px;border-block-width:8px;margin-left:4px}
   .vplay b{font-size:14px}.vplay small{font-size:11.5px}
@@ -287,7 +288,11 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(188,168,232,.5)}
 .fld [aria-invalid=true]{border-color:#b3261e}
 .fld .err{display:block;color:#b3261e;font-size:13px;font-weight:600;margin-top:4px;min-height:0}
-.phone{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:8px}
+dialog.cal{width:min(920px,calc(100vw - 24px))}
+.cal-b{padding:0 0 12px}
+.cal-b iframe{display:block;width:100%;height:min(720px,calc(100dvh - 190px));border:0}
+.cal-b p{margin:10px 28px 0;font-size:13.5px;color:var(--mut)}
+.cal-b a{color:var(--p);font-weight:700}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:16px;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--p)}
 .legal{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.5}
@@ -314,7 +319,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="VBBSC home"><img src="/media/logo.svg" width="36" height="36" alt=""><span>VBBSC<small>Van Breen Business Support &amp; Consulting</small></span></a>
   <ul><li><a href="#problem">The problem</a></li><li><a href="#offer">The solution</a></li><li><a href="#how">The day</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn lt" href="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn lt" href="#contact">Book a call</a>
 </div></nav>
 
 <main>
@@ -481,7 +486,7 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
     <span class="eyebrow">Next step</span>
     <h2>Make your next peak <em>better than your last.</em></h2>
     <p>You've already invested the time and effort to get through peak. Speak with Jan van Breen about making sure the lessons don't get lost.</p>
-    <div class="cta-row"><a class="btn lt" href="#contact">Book an exploratory converstion<span>→</span></a></div>
+    <div class="cta-row"><a class="btn lt" href="#contact">Book an exploratory conversation <span>→</span></a></div>
     <a class="mail" href="mailto:jan.van.breen@vbbsc.eu">jan.van.breen@vbbsc.eu</a>
   </div>
 </div></section>
@@ -502,8 +507,8 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
 
 <dialog id="book-dlg" aria-labelledby="book-title">
   <div class="dlg-h">
-    <h2 id="book-title">Book an exploratory conversation</h2>
-    <p>Tell us a little about you and Jan van Breen will be in touch.</p>
+    <h2 id="book-title">Book a call with Jan van Breen</h2>
+    <p id="book-sub">Enter your name and email, then pick a time that suits you.</p>
     <button class="dlg-x" type="button" data-close aria-label="Close">×</button>
   </div>
   <form class="dlg-b" id="book-form" novalidate>
@@ -511,23 +516,16 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
       <div class="fld"><label for="f-first">First name</label><input id="f-first" name="firstName" autocomplete="given-name" required><span class="err" id="e-firstName"></span></div>
       <div class="fld"><label for="f-last">Last name</label><input id="f-last" name="lastName" autocomplete="family-name" required><span class="err" id="e-lastName"></span></div>
       <div class="fld full"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email"></span></div>
-      <div class="fld"><label for="f-job">Job title</label><input id="f-job" name="jobTitle" autocomplete="organization-title" required><span class="err" id="e-jobTitle"></span></div>
-      <div class="fld"><label for="f-ind">Industry</label><select id="f-ind" name="industry" required><option value="" selected disabled>Choose your industry</option><option>Freight forwarding</option><option>Contract logistics</option><option>Parcel networks</option><option>Out-of-home delivery</option><option>E-commerce fulfilment</option><option>Other</option></select><span class="err" id="e-industry"></span></div>
-      <div class="fld full"><label for="f-phone">Phone or WhatsApp <small>(optional)</small></label>
-        <div class="phone"><select id="f-cc" name="cc" aria-label="Country code"><option value="+31" data-r="NL">NL +31</option><option value="+32" data-r="BE">BE +32</option><option value="+49" data-r="DE">DE +49</option><option value="+44" data-r="UK">UK +44</option><option value="+33" data-r="FR">FR +33</option><option value="+34" data-r="ES">ES +34</option><option value="+39" data-r="IT">IT +39</option><option value="+351" data-r="PT">PT +351</option><option value="+353" data-r="IE">IE +353</option><option value="+352" data-r="LU">LU +352</option><option value="+41" data-r="CH">CH +41</option><option value="+43" data-r="AT">AT +43</option><option value="+45" data-r="DK">DK +45</option><option value="+46" data-r="SE">SE +46</option><option value="+47" data-r="NO">NO +47</option><option value="+358" data-r="FI">FI +358</option><option value="+48" data-r="PL">PL +48</option><option value="+420" data-r="CZ">CZ +420</option><option value="+36" data-r="HU">HU +36</option><option value="+40" data-r="RO">RO +40</option><option value="+30" data-r="GR">GR +30</option><option value="+90" data-r="TR">TR +90</option><option value="+971" data-r="AE">AE +971</option><option value="+1" data-r="US/CA">US/CA +1</option><option value="+52" data-r="MX">MX +52</option><option value="+55" data-r="BR">BR +55</option><option value="+27" data-r="ZA">ZA +27</option><option value="+91" data-r="IN">IN +91</option><option value="+65" data-r="SG">SG +65</option><option value="+86" data-r="CN">CN +86</option><option value="+852" data-r="HK">HK +852</option><option value="+81" data-r="JP">JP +81</option><option value="+61" data-r="AU">AU +61</option></select><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="6 1234 5678"></div>
-        <span class="err" id="e-phone"></span></div>
     </div>
     <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
     <label class="check"><input type="checkbox" id="f-mkt" name="marketing"><span>Send me occasional insights on peak performance.</span></label>
     <p class="legal">We use cookies to improve discoverability. You can change your mind any time with "Cookie settings" at the bottom of the page. See the <a href="/privacy-policy" target="_blank">privacy policy</a>.</p>
-    <button class="btn" type="submit" id="f-submit">Request a conversation <span>→</span></button>
+    <button class="btn" type="submit" id="f-submit">Choose a time <span>→</span></button>
     <p class="form-msg" id="form-msg" role="alert" hidden></p>
   </form>
-  <div class="done" id="book-done" hidden>
-    <i aria-hidden="true">✓</i>
-    <h2>Thank you</h2>
-    <p>We've received your details. Jan van Breen will be in touch shortly to arrange your conversation.</p>
-    <button class="btn" type="button" data-close>Close</button>
+  <div class="cal-b" id="book-cal" hidden>
+    <iframe title="Book a time with Jan van Breen" allow="clipboard-write"></iframe>
+    <p>Calendar not loading? <a href="https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
   </div>
 </dialog>
 
@@ -596,39 +594,34 @@ dialog::backdrop{background:rgba(23,21,27,.62);backdrop-filter:blur(4px)}
   s2.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sel(+b.dataset.i)});
   draw();
 
-  // Booking dialog
-  const dlg=document.getElementById('book-dlg'),form=document.getElementById('book-form'),done=document.getElementById('book-done'),msg=document.getElementById('form-msg'),sub=document.getElementById('f-submit');
+  // Booking dialog: step 1 name + email (saved to Brevo), step 2 the booking calendar
+  const BOOK='https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/';
+  const dlg=document.getElementById('book-dlg'),form=document.getElementById('book-form'),cal=document.getElementById('book-cal'),msg=document.getElementById('form-msg'),sub=document.getElementById('f-submit'),subT=document.getElementById('book-sub');
   const openDlg=d=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
   const closeDlg=d=>{if(d.close)d.close();else d.removeAttribute('open')};
-  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!done.hidden){form.reset();form.hidden=false;done.hidden=true}openDlg(dlg);setTimeout(()=>document.getElementById('f-first').focus(),50)}));
+  const showCal=()=>{const f=cal.querySelector('iframe');if(!f.src)f.src=BOOK;form.hidden=true;cal.hidden=false;dlg.classList.add('cal');subT.textContent='Thanks! Pick a time that suits you.'};
+  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDlg(dlg);if(form.hidden)return;setTimeout(()=>document.getElementById('f-first').focus(),50)}));
   document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)})});
-  // Default phone country code from the browser's region
-  const reg=(navigator.language.split('-')[1]||'').toUpperCase(),cc=document.getElementById('f-cc');
-  const m=[...cc.options].find(o=>o.dataset.r===(reg==='GB'?'UK':reg));if(m)cc.value=m.value;
   const setErr=(k,t)=>{const e=document.getElementById('e-'+k),f=form.elements[k];if(e)e.textContent=t||'';if(f)f.setAttribute('aria-invalid',t?'true':'false')};
   form.addEventListener('submit',async e=>{
     e.preventDefault();msg.hidden=true;
     const v=k=>form.elements[k].value.trim();
-    let num=v('phone').replace(/[^\d]/g,'');if(num.startsWith('0'))num=num.slice(1);
-    const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),jobTitle:v('jobTitle'),industry:form.elements.industry.value,phone:num?cc.value+num:'',marketing:form.elements.marketing.checked,website:v('website')};
+    const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),marketing:form.elements.marketing.checked,website:v('website')};
     const errs={};
     if(!data.firstName)errs.firstName='Enter your first name.';
     if(!data.lastName)errs.lastName='Enter your last name.';
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))errs.email='Enter a valid work email.';
-    if(!data.jobTitle)errs.jobTitle='Enter your job title.';
-    if(!data.industry)errs.industry='Choose your industry.';
-    if(num&&!/^\+[1-9]\d{6,14}$/.test(data.phone))errs.phone='Enter a valid phone number.';
-    ['firstName','lastName','email','jobTitle','industry','phone'].forEach(k=>setErr(k,errs[k]));
+    ['firstName','lastName','email'].forEach(k=>setErr(k,errs[k]));
     const first=Object.keys(errs)[0];if(first){form.elements[first].focus();return}
-    sub.disabled=true;sub.firstChild.textContent='Sending… ';
+    sub.disabled=true;sub.firstChild.textContent='Saving… ';
     try{
       const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}location.href='https://bookings.cloud.microsoft/book/Bookacall@ainalytiqs.com/?ismsaljsauthenabled';return}
+      if(r.ok&&j.ok){try{sessionStorage.setItem('vbbsc_first',data.firstName)}catch(_){}showCal();return}
       else if(j.errors){Object.entries(j.errors).forEach(([k,t])=>setErr(k,t))}
       else{msg.textContent=j.error||'Something went wrong. Please try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
     }catch{msg.textContent='Could not send. Check your connection and try again, or email jan.van.breen@vbbsc.eu.';msg.hidden=false}
-    sub.disabled=false;sub.firstChild.textContent='Request a conversation ';
+    sub.disabled=false;sub.firstChild.textContent='Choose a time ';
   });
 
 }

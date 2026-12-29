@@ -1,4 +1,5 @@
-// POST /api/register: receives the booking form and creates or updates the contact in Brevo.
+// POST /api/register: receives the booking form (first name, last name, email; job title,
+// industry and phone are optional) and creates or updates the contact in Brevo.
 // Needs the secret BREVO_API_KEY. BREVO_LIST_ID is set in wrangler.jsonc (default 2).
 
 const INDUSTRIES = [
@@ -43,13 +44,14 @@ export async function handleRegister(request, env) {
   if (!first) errors.firstName = 'Enter your first name.';
   if (!last) errors.lastName = 'Enter your last name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid work email.';
-  if (!job) errors.jobTitle = 'Enter your job title.';
-  if (!INDUSTRIES.includes(industry)) errors.industry = 'Choose your industry.';
+  if (industry && !INDUSTRIES.includes(industry)) errors.industry = 'Choose your industry.';
   if (phone && !/^\+[1-9]\d{6,14}$/.test(phone)) errors.phone = 'Enter a valid phone number.';
   if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
 
   const listId = Number(env.BREVO_LIST_ID || 2);
-  const attributes = { NOMBRE: first, APELLIDOS: last, JOB_TITLE: job, INDUSTRY: industry, OPT_IN: optIn };
+  const attributes = { NOMBRE: first, APELLIDOS: last, OPT_IN: optIn };
+  if (job) attributes.JOB_TITLE = job;
+  if (industry) attributes.INDUSTRY = industry;
   if (phone) attributes.WHATSAPP = phone;
 
   const send = (attrs) =>

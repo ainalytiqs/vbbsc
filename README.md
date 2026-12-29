@@ -15,7 +15,7 @@ with static assets. No build step.
 Secret: `BREVO_API_KEY` (Worker → Settings → Variables and Secrets, type Secret).
 
 Field → Brevo attribute: first name → NOMBRE, last name → APELLIDOS, work email → email,
-job title → JOB_TITLE, industry → INDUSTRY, phone → WHATSAPP (+country code),
+job title → JOB_TITLE, industry → INDUSTRY, phone → WHATSAPP (optional, no longer on the form),
 insights tick box → OPT_IN (existing attribute). Contacts are added to list 2.
 
 ## Deploy
