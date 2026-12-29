@@ -9,6 +9,7 @@
     "html_handling": "auto-trailing-slash"
   },
   "triggers": { "crons": ["*/15 * * * *"] },
+  "kv_namespaces": [{ "binding": "SYNC_STATE", "id": "e76720bf23c1456fb087b171d3c20609" }],
   "vars": {
     "BREVO_LIST_ID": "2",
     "BOOKINGS_BUSINESS_ID": "Bookacall@ainalytiqs.com"

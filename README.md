@@ -17,9 +17,11 @@ Every "Book a call" button opens a popup with the Microsoft Bookings calendar
 
 ## Bookings → Brevo sync
 
-Every 15 minutes the Worker reads appointments booked in the last 45 minutes through
-Microsoft Graph and saves each customer to Brevo list 2 (first word of the name → NOMBRE,
-the rest → APELLIDOS). Saving a contact twice just updates it.
+Every 15 minutes the Worker reads new appointments through Microsoft Graph and saves each
+customer to Brevo list 2 (first word of the name → NOMBRE, the rest → APELLIDOS). The KV
+namespace `vbbsc-sync` (binding `SYNC_STATE`) remembers the last successful run. The first
+successful run catches up on everything booked in the last 90 days. Until the Entra admin
+grants consent, the logs say "Bookings sync waiting for admin consent" and nothing is lost.
 
 Worker → Settings → Variables and Secrets:
 - `MS_TENANT_ID`, `MS_CLIENT_ID` (text): the "VBBSC website bookings sync" app registration
