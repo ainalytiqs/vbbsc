@@ -1,42 +1,19 @@
-// Cookie consent: analytics (Microsoft Clarity) and marketing (Meta Pixel).
-// Stores the visitor's choice, passes it to Clarity's consent API, loads the Meta Pixel only
-// after marketing consent, shows a banner until a choice is made, and opens a settings
-// dialog from any [data-cookie-settings].
+// Cookie consent for Microsoft Clarity.
+// Stores the visitor's choice, passes it to Clarity's consent API, shows a banner
+// until a choice is made, and opens a settings dialog from any [data-cookie-settings].
 (function () {
-  var KEY = 'vbbsc_consent2'; // value: {"an":true|false,"mk":true|false}
-  var META_PIXEL_ID = '1517437617004694';
-  function get() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); localStorage.removeItem('vbbsc_consent'); } catch (e) {} }
-  function clearCookies(names) {
-    names.forEach(function (n) {
-      document.cookie = n + '=; Max-Age=0; path=/';
-      document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.split('.').slice(-2).join('.');
-    });
-  }
-  // Meta Pixel base code, run only after marketing consent
-  function loadPixel() {
-    if (window.fbq) { window.fbq('consent', 'grant'); return; }
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', META_PIXEL_ID);
-    window.fbq('track', 'PageView');
-  }
+  var KEY = 'vbbsc_consent';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function apply(v) {
-    var an = !!(v && v.an), mk = !!(v && v.mk);
     if (typeof window.clarity === 'function') {
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: an ? 'granted' : 'denied' });
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: v === 'granted' ? 'granted' : 'denied' });
     }
-    if (!an) clearCookies(['_clck', '_clsk', 'CLID', 'MUID']);
-    if (mk) loadPixel();
-    else {
-      if (window.fbq) window.fbq('consent', 'revoke');
-      clearCookies(['_fbp', '_fbc']);
+    if (v !== 'granted') {
+      ['_clck', '_clsk', 'CLID', 'MUID'].forEach(function (n) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.split('.').slice(-2).join('.');
+      });
     }
   }
   apply(get());
@@ -62,7 +39,6 @@
   var bar, dlg;
 
   function choose(v) {
-    if (typeof v === 'string') v = { an: v === 'granted', mk: v === 'granted' };
     save(v); apply(v);
     if (bar) { bar.remove(); bar = null; }
   }
@@ -73,18 +49,15 @@
         + '<p>Choose which cookies we can use. You can change this at any time.</p>'
         + '<div class="ck-row"><div><b>Strictly necessary</b><span>Page delivery and security by our hosting provider.</span></div><em>Always on</em></div>'
         + '<label class="ck-row"><div><b>Analytics</b><span>Microsoft Clarity shows us how visitors use the site, so we can improve it.</span></div><input type="checkbox" id="ck-an"></label>'
-        + '<label class="ck-row"><div><b>Marketing</b><span>The Meta (Facebook and Instagram) pixel measures how our ads perform.</span></div><input type="checkbox" id="ck-mk"></label>'
         + '<p style="margin-top:14px">More in our <a href="/privacy-policy">privacy policy</a>.</p>'
         + '<div class="ck-btns"><button type="button" class="ck-b pri" id="ck-save">Save choices</button><button type="button" class="ck-b" id="ck-cancel">Cancel</button></div>'
         + '</div></dialog>');
       document.body.appendChild(dlg);
-      dlg.querySelector('#ck-save').addEventListener('click', function () { choose({ an: dlg.querySelector('#ck-an').checked, mk: dlg.querySelector('#ck-mk').checked }); close(); });
+      dlg.querySelector('#ck-save').addEventListener('click', function () { choose(dlg.querySelector('#ck-an').checked ? 'granted' : 'denied'); close(); });
       dlg.querySelector('#ck-cancel').addEventListener('click', close);
       dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
     }
-    var c = get() || {};
-    dlg.querySelector('#ck-an').checked = !!c.an;
-    dlg.querySelector('#ck-mk').checked = !!c.mk;
+    dlg.querySelector('#ck-an').checked = get() === 'granted';
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
@@ -95,8 +68,9 @@
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
       if (t) { e.preventDefault(); openSettings(); }
     });
-    if (!get()) {
-      bar = el('<div class="ck-bar" role="region" aria-label="Cookie consent"><p>We use cookies to understand how visitors use this site and to measure our ads. See our <a href="/privacy-policy">privacy policy</a>.</p>'
+    var c = get();
+    if (c !== 'granted' && c !== 'denied') {
+      bar = el('<div class="ck-bar" role="region" aria-label="Cookie consent"><p>We use cookies to understand how visitors use this site and improve it. See our <a href="/privacy-policy">privacy policy</a>.</p>'
         + '<div class="ck-btns"><button type="button" class="ck-b pri" data-ck="granted">Accept</button><button type="button" class="ck-b" data-ck="denied">Reject</button><button type="button" class="ck-b" data-cookie-settings>Settings</button></div></div>');
       bar.addEventListener('click', function (e) { var v = e.target.getAttribute && e.target.getAttribute('data-ck'); if (v) choose(v); });
       document.body.appendChild(bar);
