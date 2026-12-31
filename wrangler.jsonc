@@ -6,7 +6,8 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
   },
   "triggers": { "crons": ["*/15 * * * *"] },
   "kv_namespaces": [{ "binding": "SYNC_STATE", "id": "e76720bf23c1456fb087b171d3c20609" }],

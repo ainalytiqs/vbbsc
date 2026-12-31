@@ -303,7 +303,33 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
 .cal-b a{color:var(--p);font-weight:700}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .linkbtn:hover{color:#fff}
-@media(max-width:520px){.dlg-h{padding-inline:20px}.cal-b p{margin-inline:20px}.cal-b iframe{height:calc(100dvh - 240px)}}
+.dlg-b{padding:22px 28px 26px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fgrid .full{grid-column:1/-1}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld label small{font-weight:500;color:var(--mut)}
+.fld input,.fld select{width:100%;min-height:46px;font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #d3cbe2;border-radius:10px;padding:0 12px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(188,168,232,.5)}
+.fld [aria-invalid=true]{border-color:#b3261e}
+.fld .err{display:block;color:#b3261e;font-size:13px;font-weight:600;margin-top:4px;min-height:0}
+.legal{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.5}
+.legal a{color:var(--p);font-weight:700}
+.dlg-b .btn{width:100%;margin-top:18px}
+.dlg-b .btn[disabled]{opacity:.6;cursor:wait}
+.form-msg{margin-top:12px;font-size:14px;font-weight:600;color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:36px 28px 34px}
+.done i{width:64px;height:64px;border-radius:50%;background:var(--lv2);color:var(--p);display:grid;place-items:center;margin:0 auto 16px;font-style:normal;font-size:28px;font-weight:800}
+.done h2{font-size:26px}
+.done p{color:var(--mut);margin:10px auto 22px;max-width:40ch}
+@media(max-width:520px){.dlg-h,.dlg-b{padding-inline:20px}.fgrid{grid-template-columns:1fr}.cal-b p{margin-inline:20px}.cal-b iframe{height:calc(100dvh - 240px)}}
+/* capability pack band */
+.pack{padding:clamp(28px,3.5vw,44px) var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+.pack .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;max-width:1060px}
+.pack p{margin:0;flex:1 1 440px;font-size:clamp(17px,1.5vw,20px);font-weight:600;line-height:1.45}
+.pack p small{display:block;margin-top:6px;font-size:14px;font-weight:500;color:var(--mut)}
+.pack .btn{flex:none}
+
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
@@ -335,6 +361,12 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
     </div>
   </div>
 </header>
+
+<!-- CAPABILITY PACK -->
+<section class="pack" aria-label="Capability pack"><div class="wrap">
+  <p>Not ready for a call yet? See how Jan helps logistics and operations leaders turn strategic ambition into measurable operational performance.<small>Free capability pack: approach, case studies and client results (PDF)</small></p>
+  <a class="btn" href="#pack" data-pack>See the client results <span>→</span></a>
+</div></section>
 
 <!-- PROBLEM -->
 <section class="soft" id="problem"><div class="wrap two">
@@ -501,6 +533,31 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
   <div class="bot"><span>© 2026 VBBSC — Van Breen Business Support &amp; Consulting. vbbsc.eu</span><span>Photography: Unsplash.</span><span>LEGO® and Serious Play® are trademarks of the LEGO Group, which does not sponsor or endorse this service.</span></div>
 </div></footer>
 
+<dialog id="pack-dlg" aria-labelledby="pack-title">
+  <div class="dlg-h">
+    <h2 id="pack-title">Download the capability pack</h2>
+    <p>Enter your details and the PDF downloads straight away.</p>
+    <button class="dlg-x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <form class="dlg-b" id="pack-form" novalidate>
+    <div class="fgrid">
+      <div class="fld"><label for="p-first">First name</label><input id="p-first" name="firstName" autocomplete="given-name" required><span class="err" id="pe-firstName"></span></div>
+      <div class="fld"><label for="p-last">Last name</label><input id="p-last" name="lastName" autocomplete="family-name" required><span class="err" id="pe-lastName"></span></div>
+      <div class="fld full"><label for="p-email">Work email</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="pe-email"></span></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="p-web">Website</label><input id="p-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="legal">We'll save your name and email to follow up. See the <a href="/privacy-policy" target="_blank">privacy policy</a>.</p>
+    <button class="btn" type="submit" id="p-submit">Download the pack <span>→</span></button>
+    <p class="form-msg" id="p-msg" role="alert" hidden></p>
+  </form>
+  <div class="done" id="pack-done" hidden>
+    <i aria-hidden="true">✓</i>
+    <h2>Your download has started</h2>
+    <p>Didn't start? <a href="/media/jan-van-breen-capability-pack.pdf" download>Download the PDF here</a>. Want to talk it through with Jan?</p>
+    <a class="btn" href="#contact" id="pack-book">Book a call <span>→</span></a>
+  </div>
+</dialog>
+
 <dialog id="book-dlg" class="cal" aria-labelledby="book-title">
   <div class="dlg-h">
     <h2 id="book-title">Book a call with Jan van Breen</h2>
@@ -577,6 +634,38 @@ dialog.cal{width:min(920px,calc(100vw - 24px))}
   s2.innerHTML=eps.map((e,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${e.s}</button>`).join('');
   s2.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sel(+b.dataset.i)});
   draw();
+
+  // Capability pack: name + email (saved to Brevo), then the PDF downloads
+  const PDF='/media/jan-van-breen-capability-pack.pdf',pd=document.getElementById('pack-dlg'),pf=document.getElementById('pack-form'),pdone=document.getElementById('pack-done'),pmsg=document.getElementById('p-msg'),psub=document.getElementById('p-submit');
+  const pClose=()=>{if(pd.close)pd.close();else pd.removeAttribute('open')};
+  document.querySelectorAll('[data-pack]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(pd.showModal)pd.showModal();else pd.setAttribute('open','');if(!pf.hidden)setTimeout(()=>document.getElementById('p-first').focus(),50)}));
+  pd.addEventListener('click',e=>{if(e.target===pd||e.target.closest('[data-close]'))pClose()});
+  document.getElementById('pack-book').addEventListener('click',pClose);
+  const pErr=(k,t)=>{const e=document.getElementById('pe-'+k),f=pf.elements[k];if(e)e.textContent=t||'';if(f)f.setAttribute('aria-invalid',t?'true':'false')};
+  pf.addEventListener('submit',async e=>{
+    e.preventDefault();pmsg.hidden=true;
+    const v=k=>pf.elements[k].value.trim();
+    const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),website:v('website')};
+    const errs={};
+    if(!data.firstName)errs.firstName='Enter your first name.';
+    if(!data.lastName)errs.lastName='Enter your last name.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))errs.email='Enter a valid work email.';
+    ['firstName','lastName','email'].forEach(k=>pErr(k,errs[k]));
+    const first=Object.keys(errs)[0];if(first){pf.elements[first].focus();return}
+    psub.disabled=true;psub.firstChild.textContent='Preparing… ';
+    try{
+      const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){
+        const a=document.createElement('a');a.href=PDF;a.download='Jan van Breen - Capability Pack.pdf';document.body.appendChild(a);a.click();a.remove();
+        pf.hidden=true;pdone.hidden=false;psub.disabled=false;psub.firstChild.textContent='Download the pack ';
+        if(window.fbq)window.fbq('track','Lead',{content_name:'Capability pack'});
+        return}
+      else if(j.errors){Object.entries(j.errors).forEach(([k,t])=>pErr(k,t))}
+      else{pmsg.textContent=j.error||'Something went wrong. Please try again, or email jan.van.breen@vbbsc.eu.';pmsg.hidden=false}
+    }catch{pmsg.textContent='Could not send. Check your connection and try again, or email jan.van.breen@vbbsc.eu.';pmsg.hidden=false}
+    psub.disabled=false;psub.firstChild.textContent='Download the pack ';
+  });
 
   // Booking dialog: the Microsoft Bookings calendar (it loads on first open)
   const dlg=document.getElementById('book-dlg'),cal=dlg.querySelector('iframe');

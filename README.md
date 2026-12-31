@@ -7,6 +7,8 @@ with static assets. No build step.
   - `consent.js`: cookie banner and settings; passes the choice to Microsoft Clarity (consentv2)
   - `index.html`, `privacy-policy.html` (/privacy-policy), `thank-you.html` (/thank-you)
 - `src/worker.js`: serves `public/` and runs the Bookings sync every 15 minutes
+- `src/register.js`: `POST /api/register`, the capability pack form (first name, last name,
+  email) → Brevo list 2. The PDF is `public/media/jan-van-breen-capability-pack.pdf`
 - `src/bookings-sync.js`: copies new Microsoft Bookings customers (name, email) to Brevo
 - `wrangler.jsonc`: Worker config (cron, `BREVO_LIST_ID` = 2, `BOOKINGS_BUSINESS_ID`)
 
